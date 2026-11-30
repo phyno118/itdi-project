@@ -456,6 +456,7 @@ function conversation(person) {
 }
 
 function tradePage(type, id) {
+  if (type === "chat") return messagesPage(id);
   const person = creatives.find(item => item.id === (id || creatives[0].id));
   if (!person) return missing();
   const key = person.id;
@@ -468,34 +469,6 @@ function tradePage(type, id) {
     '<section class="panel trade-content"></section><aside class="panel"><h2>디자이너</h2><p>' + person.name +
     '</p><p>' + categoryName(person.category) + '</p><div class="actions">' + action("#work/" + key, "작업사례 보기", "outline") + '</div></aside></div>';
   const panel = view.querySelector(".trade-content");
-  if (type === "chat") {
-    panel.innerHTML = '<label class="field">대화 상대<select id="chat-designer">' + creatives.map(item =>
-      '<option value="' + item.id + '"' + (item.id === key ? " selected" : "") + '>' + item.name + '</option>').join("") +
-      '</select></label><ol class="messages" aria-label="대화 내역" aria-live="polite"></ol>' +
-      '<form id="chat-form" class="form-fields"><label class="field">메시지<textarea name="message" rows="2" maxlength="800" required></textarea></label>' +
-      '<div class="actions"><button class="button primary" type="submit">보내기</button>' + action("#quote/" + key, "예시 견적서 보기", "outline") + '</div></form>';
-    const log = panel.querySelector(".messages");
-    const messages = conversation(person);
-    function renderMessages() {
-      log.innerHTML = messages.map((message, index) =>
-        '<li class="' + (index ? "outgoing" : "") + '"><strong>' + (index ? "나" : person.name) +
-        '</strong><p>' + escapeHtml(message) + '</p></li>').join("");
-      log.scrollTop = log.scrollHeight;
-    }
-    panel.querySelector("#chat-designer").addEventListener("change", event => { location.hash = "#chat/" + event.target.value; });
-    panel.querySelector("#chat-form").addEventListener("submit", event => {
-      event.preventDefault();
-      const input = event.currentTarget.elements.message;
-      const message = input.value.trim();
-      if (!message) return;
-      messages.push(message);
-      input.value = "";
-      renderMessages();
-      input.focus();
-    });
-    renderMessages();
-    return;
-  }
   const summary = '<dl class="summary"><div><dt>작업 범위</dt><dd>' + person.scope + '</dd></div><div><dt>예시 금액</dt><dd>' +
     person.price + '</dd></div><div><dt>예상 기간</dt><dd>' + person.duration + '</dd></div></dl>';
   if (type === "quote") {
@@ -581,6 +554,11 @@ function route(initial = false) {
     else if (name === "project") projectDetail(id);
     else if (name === "inquiry") inquiry(id,mode);
     else if (["chat","quote","order"].includes(name)) tradePage(name,id);
+    else if (name === "messages") messagesPage(id);
+    else if (name === "my") myPage(id);
+    else if (name === "manage") managePage(id,mode);
+    else if (name === "requests") requestInbox(id,mode);
+    else if (name === "request-detail") requestThread(id,mode);
     else if (name === "login" || name === "signup") account(name,id);
     else if (name === "info") info(id);
     else if (name === "registered" && draftProjects.some(project => project.id === id)) {
