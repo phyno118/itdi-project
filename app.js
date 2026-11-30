@@ -580,7 +580,7 @@ document.querySelector("#category-grid").innerHTML = categories.map(([label], in
   '<a class="category" href="#services/' + index + '"><span class="cat-icon">' +
   categoryIllustration(index) + '</span><span>' + label + '</span></a>').join("") +
   '<a class="category category-all" href="#services"><span class="cat-icon">' + categoryIllustration(15) + '</span><span>전체보기</span></a>';
-document.querySelector("#featured-grid").innerHTML = creatives.map(person => creativeCard(person,"designers")).join("");
+renderDesignerSpotlight(0);
 function renderHomePortfolio(field = "") {
   const matches = creatives.filter(person => field === "" || [person.category, ...person.extra].includes(Number(field)));
   document.querySelector("#home-portfolio-grid").innerHTML = matches.length
