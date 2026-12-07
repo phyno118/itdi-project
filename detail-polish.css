@@ -2,7 +2,7 @@
 body { font-weight:400; }
 h1, h2, h3 { font-weight:700; text-wrap:pretty; }
 .hero h1 { font-size:clamp(42px,4.1vw,58px); font-weight:700; line-height:1.24; }
-.hero h1 em { font-size:1.62em; font-weight:800; letter-spacing:-.055em; }
+.hero h1 em { font-size:calc(1.62em - 2pt); font-weight:800; letter-spacing:-.055em; }
 .hero-description, .section-heading p, .situation-intro > p:last-child { font-weight:400; line-height:1.8; }
 .main-nav a, .account-nav a, .button, .portfolio-chips button { font-weight:600; }
 .section-heading h2, .situation-intro h2, .faq-heading h2 { font-weight:700; line-height:1.4; }
