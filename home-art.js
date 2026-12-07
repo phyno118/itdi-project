@@ -19,7 +19,11 @@ function renderDesignerSpotlight(index,focusTab=false) {
   const person=creatives[index];
   const target=document.querySelector("#featured-grid");
   let side = 0;
-  target.innerHTML='<div class="designer-picks" aria-label="디자이너 선택">'+creatives.map((item,i)=>'<button type="button" style="grid-column:'+(index===i?2:(side++===0?1:3))+';grid-row:1" data-designer-pick="'+i+'" aria-pressed="'+(index===i)+'"><span class="designer-pick-avatar pick-'+item.art+'" aria-hidden="true">'+art(item)+'</span><span>'+item.name+'</span></button>').join("")+'</div><article class="designer-spotlight" aria-live="polite"><div class="spotlight-copy"><span class="spotlight-label">'+categoryName(person.category)+' · '+person.role+'</span><h3>'+person.name+'</h3><p>'+person.intro+'</p><dl><div><dt>대표 작업</dt><dd>'+person.title+'</dd></div><div><dt>작업 범위</dt><dd>'+person.scope+'</dd></div></dl><p class="spotlight-demo">화면 검토용 예시 디자이너</p><div class="actions">'+action("#designer/"+person.id,"프로필 보기")+action("#work/"+person.id,"작업사례 보기","outline")+'</div></div></article>';
+  target.innerHTML='<div class="designer-picks" aria-label="디자이너 선택">'+creatives.map((item,i)=>'<button type="button" style="grid-column:'+(index===i?2:(side++===0?1:3))+';grid-row:1" data-designer-pick="'+i+'" aria-pressed="'+(index===i)+'"><span class="designer-pick-avatar pick-'+item.art+'" aria-hidden="true">'+art(item)+'</span><span>'+item.name+'</span></button>').join("")+'</div><article class="designer-spotlight" aria-live="polite"><div class="spotlight-copy"><span class="spotlight-label">'+categoryName(person.category)+' · '+person.role+'</span><h3>'+person.name+'</h3><p>'+person.intro+'</p><dl><div><dt>대표 작업</dt><dd>'+person.title+'</dd></div><div><dt>작업 범위</dt><dd>'+person.scope+'</dd></div></dl><p class="spotlight-demo">화면 검토용 예시 디자이너</p><div class="actions">'+spotlightAction("#designer/"+person.id,"프로필 보기")+spotlightAction("#work/"+person.id,"작업사례 보기","outline")+'</div></div></article>';
   target.querySelectorAll("[data-designer-pick]").forEach(button=>button.addEventListener("click",()=>renderDesignerSpotlight(Number(button.dataset.designerPick),true)));
   if(focusTab)target.querySelector('[data-designer-pick="'+index+'"]').focus({preventScroll:true});
+}
+
+function spotlightAction(href, label, style = "primary") {
+  return '<a class="button ' + style + '" href="' + href + '">' + label + '</a>';
 }
