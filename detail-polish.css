@@ -10,6 +10,8 @@ h1, h2, h3 { font-weight:700; text-wrap:pretty; }
 .section-heading > .text-link { flex:none; padding-block:4px; }
 .hero-explore a, .text-link:has(> .link-arrow), .situation-row a { display:inline-flex; align-items:center; gap:6px; }
 .link-arrow { display:block; width:16px; height:16px; flex:none; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.request-brand-symbol { display:block; width:24px; aspect-ratio:818 / 602; overflow:hidden; flex:none; }
+.request-brand-symbol img { display:block; width:227.6283619%; max-width:none; height:auto; filter:brightness(0) invert(1); }
 .match-form label { font-weight:700; line-height:1.5; }
 .match-kicker { font-size:13px; line-height:1.6; }
 .hero-match::before { display:none; }
