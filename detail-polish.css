@@ -25,9 +25,6 @@ h1, h2, h3 { font-weight:700; text-wrap:pretty; }
 .home-project-card > p { line-height:1.75; }
 .home-project-card .home-project-bottom strong { font-weight:700; font-variant-numeric:tabular-nums; }
 
-/* A geometric plus stays centered independently of the system font baseline. */
-.entry-open { display:flex; align-items:center; justify-content:center; width:32px; height:32px; padding:0; line-height:0; top:16px; right:16px; flex:none; }
-.entry-open svg { display:block; width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; }
 .home-entry { display:flex; flex-direction:column; align-items:center; min-height:320px; padding:28px 24px 18px; }
 .entry-label { display:block; min-height:20px; padding-inline:20px; font-size:12px; line-height:1.6; letter-spacing:0; font-weight:500; }
 .home-entry h2 { display:grid; place-items:center; min-height:58px; width:100%; margin:8px 0; font-size:22px; line-height:1.35; font-weight:700; }
@@ -77,8 +74,6 @@ h1, h2, h3 { font-weight:700; text-wrap:pretty; }
   .home-entry h2 { font-size:19px; min-height:54px; }
   .home-entry p { font-size:13px; min-height:66px; }
   .entry-label { font-size:11px; min-height:36px; padding-inline:8px; }
-  .entry-open { top:12px; right:12px; width:28px; height:28px; }
-  .entry-open svg { width:16px; height:16px; }
   .entry-art { height:110px; padding:8px; }
   .entry-art .itdi-brand-symbol { width:110px; }
   .section-heading { align-items:start; }
@@ -88,12 +83,11 @@ h1, h2, h3 { font-weight:700; text-wrap:pretty; }
 @media (max-width:510px) {
   .hero h1 { font-size:clamp(34px,10.3vw,46px); }
   .home-entry { display:grid; grid-template-columns:minmax(0,1fr) 112px; grid-template-rows:auto auto auto; gap:8px 10px; align-content:center; align-items:center; text-align:left; min-height:194px; padding:24px 20px; }
-  .entry-label { grid-column:1 / -1; min-height:0; padding:0 32px 0 0; font-size:11px; }
+  .entry-label { grid-column:1 / -1; min-height:0; padding:0; font-size:11px; }
   .home-entry h2 { grid-column:1; width:auto; max-width:none; min-height:0; margin:0; display:block; font-size:20px; }
   .home-entry p { grid-column:1; max-width:none; min-height:0; width:auto; font-size:13px; }
   .entry-art, .entry-art[data-home-art="connect"] { grid-column:2; grid-row:2 / span 2; width:112px; height:112px; min-width:0; padding:5px; margin:0; justify-self:end; }
   .entry-art .itdi-brand-symbol { width:100px; }
-  .entry-open { width:28px; height:28px; top:12px; right:12px; }
   .hero-description { font-size:15px; }
   .steps { padding-inline:0; }
   .steps li:first-child, .steps li:nth-child(2), .steps li:nth-child(3) { margin-top:0; transform:none; }
