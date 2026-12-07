@@ -594,7 +594,7 @@ function renderHomeProjects() {
     '<article class="home-project-card"><a class="project-card-visual" href="#project/' + escapeHtml(project.id) + '" aria-label="' + escapeHtml(project.title) + ' 상세 보기">' + homeIllustration(project.category === 0 ? "shop" : project.category === 5 ? "product" : "business") + '</a><div class="home-project-meta"><span class="tag">' + categoryName(project.category) +
     '</span><span>' + (project.id.startsWith("draft-") ? "내 의뢰 · 모집 중" : "예시 의뢰") + '</span></div><h3><a href="#project/' + escapeHtml(project.id) + '">' +
     escapeHtml(project.title) + '</a></h3><p>' + escapeHtml(project.description) + '</p><div class="home-project-bottom"><strong>' + projectBudget(project) +
-    '</strong><span>' + (project.date ? '희망 납품일 ' + escapeHtml(project.date) : '일정 협의') + '</span></div><a class="text-link" href="#project/' + escapeHtml(project.id) + '">의뢰 상세 보기</a></article>').join("");
+    '</strong><span>' + (project.date ? '희망 납품일 ' + escapeHtml(project.date) : '일정 협의') + '</span></div><a class="text-link" href="#project/' + escapeHtml(project.id) + '">의뢰 상세 보기 <svg class="link-arrow" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a></article>').join("");
 }
 document.querySelectorAll("[data-home-field]").forEach(button => button.addEventListener("click", () => renderHomePortfolio(button.dataset.homeField)));
 renderHomePortfolio();
