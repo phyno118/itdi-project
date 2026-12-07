@@ -138,7 +138,7 @@ function categoryOptions(current = "", first = "전체 분야") {
 }
 
 function action(href, label, style = "primary") {
-  return '<a class="button ' + style + '" href="' + href + '">' + label + ' <span aria-hidden="true">↗</span></a>';
+  return '<a class="button ' + style + '" href="' + href + '">' + label + ' <svg class="link-arrow" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a>';
 }
 
 function heading(code, title, description, back = "home", backLabel = "홈으로") {
@@ -174,7 +174,7 @@ function creativeCard(person, type) {
   return '<article class="card">' + art(person) + '<div class="card-body"><span class="tag">' + categoryName(person.category) +
     '</span><h3>' + title + '</h3>' +
     '<p>' + description + '</p><a class="text-link" href="#' + route + '/' + person.id +
-    '" aria-label="' + title + ' ' + label + '">' + label + ' ↗</a></div></article>';
+    '" aria-label="' + title + ' ' + label + '">' + label + ' <svg class="link-arrow" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a></div></article>';
 }
 
 function catalog(type, category = "") {
@@ -318,7 +318,7 @@ function request() {
     '<p class="error" id="budget-error" role="alert" hidden></p><label class="field">희망 납품일<input name="deadline" type="date" required>' +
     '<small>디자인 결과물을 받고 싶은 날을 선택해주세요.</small></label></section>' +
     '<div><p>등록하면 제목, 분야, 예산, 희망 납품일이 프로젝트 목록에 표시돼요.</p><div class="actions">' +
-    '<button class="button primary" type="submit">프로젝트 등록하기 ↗</button>' + action("#projects","프로젝트 목록","outline") + '</div></div></form>';
+    '<button class="button primary" type="submit">프로젝트 등록하기 <svg class="link-arrow" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></button>' + action("#projects","프로젝트 목록","outline") + '</div></div></form>';
   const form = view.querySelector("#request-form");
   const minimum = form.elements.minimum;
   const maximum = form.elements.maximum;
@@ -437,7 +437,7 @@ function inquiry(id, mode) {
     '<p class="notice">이 초안에서는 실제 메시지를 전송하지 않아요.</p><form id="inquiry-form" class="flow-form">' +
     '<section class="panel form-fields"><label class="field">' + (quote ? "견적 요청 내용" : "문의 내용") +
     '<textarea name="message" rows="5" required maxlength="800" placeholder="필요한 디자인과 궁금한 내용을 적어주세요."></textarea></label>' +
-    '<div><button class="button primary" type="submit">작성 내용 확인 ↗</button></div></section></form>';
+    '<div><button class="button primary" type="submit">작성 내용 확인 <svg class="link-arrow" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></button></div></section></form>';
   view.querySelector("#inquiry-form").addEventListener("submit", event => {
     event.preventDefault();
     const message = event.currentTarget.elements.message.value.trim();

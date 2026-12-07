@@ -8,7 +8,7 @@ h1, h2, h3 { font-weight:700; text-wrap:pretty; }
 .section-heading h2, .situation-intro h2, .faq-heading h2 { font-weight:700; line-height:1.4; }
 .section-heading { align-items:flex-end; }
 .section-heading > .text-link { flex:none; padding-block:4px; }
-.hero-explore a, .home-portfolio .section-heading > .text-link, .home-projects .section-heading > .text-link { display:inline-flex; align-items:center; gap:6px; }
+.hero-explore a, .text-link:has(> .link-arrow), .situation-row a { display:inline-flex; align-items:center; gap:6px; }
 .link-arrow { display:block; width:16px; height:16px; flex:none; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
 .match-form label { font-weight:700; line-height:1.5; }
 .match-kicker { font-size:13px; line-height:1.6; }
