@@ -1,3 +1,189 @@
+/* ===== category-icons.js ===== */
+"use strict";
+
+// Original rounded line icons for ITDI. Shared 48-unit canvas and 2.6-unit stroke.
+const categoryIcons = [
+  // Logo and branding: fountain pen nib.
+  '<path d="M22 9q2-3 4 0l11 14q2 2 0 4L26 39q-2 2-4 0L11 27q-2-2 0-4Z" fill="#E7F4EE"/><circle cx="24" cy="24" r="4" fill="#fff"/><path d="M24 28v11"/>',
+  // Editorial: open book.
+  '<path d="M24 12Q16 7 9 9q-2 0-2 3v23q0 2 2 2 8-2 15 3 7-5 15-3 2 0 2-2V12q0-3-2-3-7-2-15 3Z"/><path d="M24 12v28M12 17h6m-6 7h6m-6 7h6"/><rect x="30" y="16" width="6" height="9" rx="2" fill="#E7F4EE"/><path d="M30 31h6"/>',
+  // E-commerce: shopping bag.
+  '<path d="M13 18h22q2 0 2 2l3 16a5 5 0 0 1-5 6H13a5 5 0 0 1-5-6l3-16q0-2 2-2Z"/><path d="M17 18v-5a7 7 0 0 1 14 0v5"/><path d="m18 30 4 4 8-8"/>',
+  // Web and UI: rounded browser.
+  '<rect x="6" y="9" width="36" height="29" rx="7"/><path d="M7 18h34"/><path d="M13 13.5h.01m5 0h.01" stroke-width="3"/><rect x="12" y="24" width="10" height="8" rx="2" fill="#E7F4EE"/><path d="M28 25h7m-7 6h5"/>',
+  // Advertising: megaphone.
+  '<path d="m18 28 3 9q1 2 3 2h2q2 0 1-2l-3-9"/><path d="M14 18h7L33 11q3-2 3 1v21q0 3-3 1l-12-7h-7Z" fill="#E7F4EE"/><rect x="7" y="18" width="7" height="9" rx="3" fill="#fff"/><path d="M41 13l2-2m-2 12h3m-3 10 2 2"/>',
+  // Packaging: three faces of a box.
+  '<path d="M22 8q2-1 4 0l12 6q2 1 2 3v15q0 2-2 3l-12 7q-2 1-4 0l-12-7q-2-1-2-3V17q0-2 2-3Z"/><path d="m9 16 15 8 15-8M24 24v18m-8-31 16 9v9"/>',
+  // Illustration: soft character face.
+  '<path d="M12 17Q7 4 13 5q6 0 7 10m8 0q1-10 7-10 6-1 1 12" fill="#E7F4EE"/><rect x="8" y="14" width="32" height="27" rx="13" fill="#fff"/><path d="M18 25h.01m12 0h.01" stroke-width="4"/><path d="M18 32q6 7 12 0"/>',
+  // 3D: a sphere with curved meridians.
+  '<circle cx="24" cy="24" r="17"/><ellipse cx="24" cy="24" rx="8" ry="17" fill="#E7F4EE"/><path d="M8 20q16 9 32 0M8 28q16 9 32 0"/>',
+  // Industrial: product silhouette and dial.
+  '<rect x="13" y="6" width="22" height="36" rx="10"/><rect x="18" y="12" width="12" height="9" rx="3" fill="#E7F4EE"/><circle cx="24" cy="31" r="5"/><path d="M24 28v3l2 1"/>',
+  // Interiors: house.
+  '<path d="m10 20 10-11q4-4 8 0l10 11q2 2 2 4v12q0 5-5 5H13q-5 0-5-5V24q0-2 2-4Z"/><path d="M20 41V29a4 4 0 0 1 8 0v12" fill="#E7F4EE"/>',
+  // Signage: rounded sign and stand.
+  '<rect x="6" y="9" width="36" height="24" rx="7"/><path d="M14 17h20m-20 8h12M24 34v8m-9 0h18"/>',
+  // Fashion: shirt.
+  '<path d="M18 10q6 6 12 0 1-1 3 0l7 5q2 1 1 3l-4 6q-1 2-3 1v13q0 3-3 3H17q-3 0-3-3V25q-2 1-3-1l-4-6q-1-2 1-3l7-5q2-1 3 0Z"/><path d="M25 25h5v4q0 3-2.5 3T25 29Z" fill="#E7F4EE"/>',
+  // Motion: clapperboard.
+  '<rect x="7" y="9" width="34" height="31" rx="7"/><path d="M8 19h32M15 10l5 8m6-8 5 8"/><path d="M20 27q0-2 2-1l7 3q2 1 0 2l-7 3q-2 1-2-1Z" fill="#E7F4EE"/>',
+  // Presentations: chart on a slide.
+  '<rect x="7" y="8" width="34" height="25" rx="5"/><path d="M24 34v7m-8 0 8-7 8 7"/><path d="M15 26v-6m9 6V15m9 11V12"/>',
+  // Specialist: brush.
+  '<path d="m19 25 15-16a4 4 0 0 1 6 6L24 30Z" fill="#E7F4EE"/><path d="m28 16 6 6"/><path d="M20 25q-8-2-10 7-.6 4-2 6-1 2 1 2 12 2 15-8 1-4-4-7Z" fill="#fff"/>',
+  // All categories.
+  '<rect x="8" y="8" width="12" height="12" rx="4"/><rect x="28" y="8" width="12" height="12" rx="4" fill="#E7F4EE"/><rect x="8" y="28" width="12" height="12" rx="4" fill="#E7F4EE"/><rect x="28" y="28" width="12" height="12" rx="4"/>'
+];
+
+function categoryIllustration(index) {
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+    '<g fill="none" stroke="#BBB0EA" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' + categoryIcons[index].replaceAll('#E7F4EE', '#F1EEFA') + '</g></svg>';
+}
+
+/* ===== account-ui.js ===== */
+"use strict";
+
+// Account and messaging design preview. No authentication or network transport.
+const previewRoles = {client:"고객",designer:"디자이너",studio:"스튜디오"};
+const previewMenus = {
+  client:[["overview","대시보드"],["projects","내 프로젝트"],["requests","보낸 문의·견적"],["messages","메시지"],["orders","계약·결제"],["settings","내 정보 설정"]],
+  designer:[["overview","대시보드"],["profile","프로필 관리"],["services","서비스 관리"],["portfolio","포트폴리오 관리"],["projects","프로젝트 찾기"],["requests","받은 문의·견적"],["messages","메시지"],["orders","작업·계약"],["payouts","정산"],["settings","내 정보 설정"]],
+  studio:[["overview","대시보드"],["profile","기업 프로필"],["team","팀원 관리"],["services","서비스 관리"],["portfolio","포트폴리오 관리"],["projects","프로젝트 찾기"],["requests","받은 문의·견적"],["messages","통합 메시지"],["orders","작업·계약"],["payouts","정산 관리"],["settings","내 정보 설정"]]
+};
+const previewProfiles = {};
+const previewTeams = [];
+const previewUnread = new Set(["paper"]);
+const previewFiles = new Set();
+const previewRequests = [
+  {id:"brand",person:"morning",type:"견적 요청",title:"카페 로고와 메뉴판 제작",body:"새로 여는 카페의 로고와 메뉴판을 준비하고 싶어요. 원본 파일 제공 여부와 일정을 알려주세요.",budget:"600,000원",period:"일정 협의",replies:[]},
+  {id:"web",person:"field",type:"문의",title:"모바일 쇼핑몰 디자인 문의",body:"상품 탐색 화면과 상세 화면을 함께 의뢰할 수 있을까요?",budget:"협의",period:"일정 협의",replies:[{text:"네, 필요한 화면 범위를 먼저 함께 정리해볼 수 있어요.",mine:false}]}
+];
+function safeRole(role) { return Object.hasOwn(previewRoles,role) ? role : "client"; }
+function previewNotice() { return '<p class="notice">디자인 검토용 예시예요. 실제 계정·서버와 연결되지 않으며, 수정·대화·첨부 내용은 새로고침 전까지만 유지돼요.</p>'; }
+function profileFor(role) {
+  if (!previewProfiles[role]) previewProfiles[role] = {name:role === "studio" ? "잇디 스튜디오" : role === "designer" ? "김디자인" : "김고객",headline:"브랜드의 이야기를 디자인합니다.",bio:"필요한 작업을 함께 살펴보고 어울리는 디자인을 제안해요.",region:"대전",career:"3",tools:"Figma, Illustrator",specialties:["0"],available:true};
+  return previewProfiles[role];
+}
+function accountHref(key,role) {
+  return key === "overview" ? "#my/"+role : key === "messages" ? "#messages" : key === "requests" ? "#requests/"+role : key === "projects" ? (role === "client" ? "#my-projects" : "#projects") : "#manage/"+key+"/"+role;
+}
+function accountShell(role,active,title,content) {
+  role = safeRole(role);
+  const profile = profileFor(role);
+  view.innerHTML = heading("MY ITDI",title,"의뢰와 작업, 대화를 한곳에서 관리하세요.") + previewNotice() +
+    '<nav class="role-preview" aria-label="회원 유형 미리보기"><span>회원 유형 미리보기</span>' + Object.entries(previewRoles).map(([key,label])=>'<a href="#my/'+key+'"'+(key===role?' aria-current="page"':'')+'>'+label+'</a>').join("")+'</nav>' +
+    '<div class="account-layout"><aside class="account-sidebar"><div class="account-identity"><span class="account-avatar" aria-hidden="true">'+escapeHtml(profile.name.slice(0,1))+'</span><strong>'+escapeHtml(profile.name)+'</strong><small>'+previewRoles[role]+' · 예시 계정</small></div><nav aria-label="마이페이지 메뉴">'+previewMenus[role].map(([key,label])=>'<a href="'+accountHref(key,role)+'"'+(active===key?' aria-current="page"':'')+'>'+label+'</a>').join("")+'</nav></aside><div class="account-body">'+content+'</div></div>';
+}
+function myPage(role) {
+  role=safeRole(role);
+  const count=role === "client" ? draftProjects.length : previewRequests.length;
+  accountShell(role,"overview","마이페이지",'<section class="account-welcome"><p class="eyebrow">'+previewRoles[role]+' WORKSPACE</p><h2>'+escapeHtml(profileFor(role).name)+'님, 반가워요.</h2><p>'+ (role === "client" ? '필요한 디자인을 의뢰하고 디자이너와 대화를 이어가세요.' : '나의 작업을 소개하고 새로운 프로젝트를 만나보세요.')+'</p>'+action(role === "client" ? "#request" : accountHref("profile",role),role === "client" ? "새 프로젝트 의뢰" : "프로필 관리")+'</section><div class="account-stats"><a href="'+accountHref(role === "client" ? "projects" : "requests",role)+'"><span>'+(role === "client"?'이 탭의 내 프로젝트':'받은 문의 예시')+'</span><strong>'+count+'</strong></a><a href="#messages"><span>새 메시지 예시</span><strong>'+previewUnread.size+'</strong></a><a href="'+accountHref("orders",role)+'"><span>수락한 견적 예시</span><strong>'+demoOrders.size+'</strong></a></div><section><div class="account-section-head"><h2>빠른 관리</h2><span>필요한 메뉴로 바로 이동하세요.</span></div><div class="account-shortcuts">'+previewMenus[role].filter(([key])=>!["overview","settings"].includes(key)).map(([key,label])=>'<a href="'+accountHref(key,role)+'"><span class="shortcut-mark" aria-hidden="true">'+({profile:"◉",messages:"✉",portfolio:"▧",requests:"▤",projects:"▦",services:"◇",orders:"▣",team:"♧",payouts:"₩"}[key]||"○")+'</span><strong>'+label+'</strong><small>'+({profile:"소개와 전문 분야를 정리해요",messages:"진행 중인 대화를 이어가요",portfolio:"대표 작업을 확인해요",requests:"문의 내용과 답변을 확인해요",projects:"프로젝트와 제안을 살펴봐요",services:"등록한 서비스를 확인해요",orders:"견적과 작업 흐름을 확인해요",team:"팀 구성을 관리해요",payouts:"정산 화면을 확인해요"}[key]||"")+'</small></a>').join("")+'</div></section>');
+}
+function managePage(key,role) {
+  role=safeRole(role);
+  const titles={profile:role==="studio"?"기업 프로필 관리":"프로필 관리",settings:"내 정보 설정",team:"팀원 관리",services:"서비스 관리",portfolio:"포트폴리오 관리",orders:role==="client"?"계약·결제":"작업·계약",payouts:"정산 관리"};
+  if (!Object.hasOwn(titles,key)) return missing();
+  const p=profileFor(role);
+  let content="";
+  if(key==="profile" || key==="settings") {
+    content='<form id="profile-preview-form" class="panel form-fields"><h2>'+titles[key]+'</h2><label class="field">'+(role==="studio"?'스튜디오명':'활동명')+'<input name="name" required maxlength="40" value="'+escapeHtml(p.name)+'"></label>'+
+      (key==="profile"?'<label class="field">한 줄 소개<input name="headline" maxlength="100" value="'+escapeHtml(p.headline)+'"></label><label class="field">상세 소개<textarea name="bio" rows="4" maxlength="1500">'+escapeHtml(p.bio)+'</textarea></label><fieldset class="specialty-fields"><legend>전문 분야</legend>'+categories.map(([label],i)=>'<label><input type="checkbox" name="specialties" value="'+i+'"'+(p.specialties.includes(String(i))?' checked':'')+'>'+label+'</label>').join("")+'</fieldset><div class="form-row"><label class="field">활동 지역<input name="region" maxlength="50" value="'+escapeHtml(p.region)+'"></label><label class="field">경력 (년)<input type="number" name="career" min="0" max="80" value="'+escapeHtml(p.career)+'"></label></div><label class="field">사용 도구<input name="tools" maxlength="150" value="'+escapeHtml(p.tools)+'"></label><label class="available-check"><input name="available" type="checkbox"'+(p.available?' checked':'')+'> 현재 작업 의뢰를 받을 수 있어요</label>':'<p class="section-note">계정 비밀번호나 실제 개인정보는 이 검토 화면에서 입력받지 않아요.</p>')+
+      '<p id="profile-result" role="status"></p><div><button class="button primary" type="submit">예시 정보 저장</button></div></form>';
+  } else if(key==="portfolio" || key==="services") {
+    content='<section><div class="account-section-head"><h2>'+titles[key]+'</h2><span>기존 예시 데이터</span></div><p class="notice">아래 카드는 관리 화면 검토용이에요. 등록·수정·공개 처리는 베타 서비스 연결 후 사용할 수 있어요.</p><div class="card-grid">'+creatives.map(person=>creativeCard(person,key==="portfolio"?"portfolio":"services")).join("")+'</div></section>';
+  } else if(key==="orders") {
+    content='<section class="panel"><h2>'+titles[key]+'</h2><p>견적을 수락한 작업을 확인하세요.</p>'+([...demoOrders].length ? [...demoOrders].map(id=>{const person=creatives.find(item=>item.id===id);return '<div class="account-list-row"><div><strong>'+person.service+'</strong><p>'+person.name+' · 작업 대기</p></div>'+action("#order/"+id,"주문 보기","outline")+'</div>';}).join(""):'<div class="account-empty"><p>아직 수락한 예시 견적이 없어요.</p>'+action("#quote/morning","예시 견적서 보기","outline")+'</div>')+'</section>';
+  } else if(key==="team") {
+    content='<section class="panel"><h2>함께하는 팀원</h2><p class="section-note">실제 초대를 발송하지 않는 팀 구성 미리보기예요.</p><div class="account-list-row"><div><strong>'+escapeHtml(p.name)+'</strong><p>대표 · 관리자</p></div></div>'+previewTeams.map(name=>'<div class="account-list-row"><strong>'+escapeHtml(name)+'</strong><span>예시 팀원</span></div>').join("")+'<form id="team-preview-form" class="form-fields"><label class="field">예시 팀원 이름<input name="name" maxlength="40" required></label><div><button class="button outline" type="submit">예시 팀원 추가</button></div></form></section>';
+  } else {
+    content='<section class="panel"><h2>정산 내역</h2><div class="account-empty"><span class="empty-symbol" aria-hidden="true">₩</span><h3>아직 정산 내역이 없어요</h3><p>현재 초안에는 실제 결제·매출 데이터가 연결되어 있지 않아요.</p></div></section>';
+  }
+  accountShell(role,key,titles[key],content);
+  view.querySelector("#profile-preview-form")?.addEventListener("submit",event=>{
+    event.preventDefault();const f=event.currentTarget;
+    if(!f.elements.name.value.trim()) { f.elements.name.setCustomValidity("활동명을 입력해주세요.");f.elements.name.reportValidity();return; }
+    p.name=f.elements.name.value.trim();
+    if(key==="profile"){for(const field of ["headline","bio","region","career","tools"])p[field]=f.elements[field].value.trim();p.specialties=[...f.querySelectorAll('[name="specialties"]:checked')].map(input=>input.value);p.available=f.elements.available.checked;}
+    view.querySelector("#profile-result").textContent="예시 정보를 저장했어요. 새로고침 전까지 유지돼요.";
+    view.querySelector(".account-identity strong").textContent=p.name;
+    view.querySelector(".account-avatar").textContent=p.name.slice(0,1);
+  });
+  view.querySelector('#profile-preview-form [name="name"]')?.addEventListener("input",event=>event.target.setCustomValidity(""));
+  view.querySelector("#team-preview-form")?.addEventListener("submit",event=>{event.preventDefault();const name=event.currentTarget.elements.name.value.trim();if(!name)return;previewTeams.push(name);managePage("team",role);announce("예시 팀원을 추가했어요.");});
+}
+function requestInbox(role,filter="all") {
+  role=safeRole(role);
+  const items=previewRequests.filter(item=>filter!=="waiting" || !item.replies.length);
+  accountShell(role,"requests",role==="client"?"보낸 문의·견적":"받은 문의·견적",'<section><div class="account-section-head"><h2>문의함</h2><span>예시 문의 '+previewRequests.length+'건</span></div><nav class="trade-tabs" aria-label="문의 상태"><a href="#requests/'+role+'/all"'+(filter!=="waiting"?' aria-current="page"':'')+'>전체</a><a href="#requests/'+role+'/waiting"'+(filter==="waiting"?' aria-current="page"':'')+'>답변 대기</a></nav>'+(items.length?items.map(item=>'<article class="panel inbox-card"><div><span class="tag">'+item.type+'</span><span class="inbox-status">'+(item.replies.length?"답변 있음":"답변 대기")+'</span><h3>'+item.title+'</h3><p>'+creatives.find(p=>p.id===item.person).name+' · 예시 문의</p><p>'+item.body+'</p></div>'+action("#request-detail/"+item.id+"/"+role,"상세·답변 보기","outline")+'</article>').join(""):'<div class="empty"><h3>답변 대기 중인 문의가 없어요</h3></div>')+'</section>');
+}
+function requestThread(id,role) {
+  role=safeRole(role);const item=previewRequests.find(r=>r.id===id);if(!item)return missing();
+  accountShell(role,"requests","문의 상세",'<div class="actions">'+action("#requests/"+role,"문의함으로","outline")+action("#chat/"+item.person,"채팅으로 이어가기","outline")+'</div><section class="panel form-fields"><span class="tag">'+item.type+'</span><h2>'+item.title+'</h2><p>'+item.body+'</p><dl class="summary"><div><dt>예산</dt><dd>'+item.budget+'</dd></div><div><dt>희망 완료일</dt><dd>'+item.period+'</dd></div></dl></section><section class="panel"><h2>답변 내역</h2><ol class="inbox-replies">'+item.replies.map(reply=>'<li><strong>'+(reply.mine?"내 답변":"예시 답변")+'</strong><p>'+escapeHtml(reply.text)+'</p></li>').join("")+'</ol>'+(!item.replies.length?'<p class="section-note">아직 답변이 없어요.</p>':'')+'<form id="inbox-reply-form" class="form-fields"><label class="field">답변 작성<textarea name="message" required maxlength="1500" rows="3"></textarea></label><div><button class="button primary" type="submit">예시 답변 남기기</button></div></form></section>');
+  view.querySelector("#inbox-reply-form").addEventListener("submit",event=>{event.preventDefault();const text=event.currentTarget.elements.message.value.trim();if(!text)return;item.replies.push({text,mine:true});requestThread(id,role);announce("예시 답변을 남겼어요. 실제로 전송되지는 않아요.");});
+}
+function uiConversation(person) {
+  const messages=conversation(person);
+  for(let i=0;i<messages.length;i++)if(typeof messages[i]==="string")messages[i]={text:messages[i],mine:i>0,time:new Date(),files:[]};
+  return messages;
+}
+function chatAvatar(person) { return '<span class="chat-avatar avatar-'+person.art+'" aria-hidden="true">'+person.name.slice(0,1)+'</span>'; }
+function messagesPage(id) {
+  const selected=creatives.find(person=>person.id===id);
+  if(id && !selected)return missing();
+  if(selected)previewUnread.delete(selected.id);
+  view.innerHTML=heading("MESSAGES","메시지","의뢰부터 납품까지, 필요한 이야기를 이어가세요.")+previewNotice()+
+    '<div class="messenger'+(selected?' has-conversation':'')+'"><aside class="conversation-sidebar"><div class="conversation-sidebar-head"><h2>대화 목록</h2><span>'+creatives.length+'</span></div><label class="field conversation-search"><span class="visually-hidden">대화 상대 검색</span><input type="search" id="conversation-search" placeholder="이름이나 분야 검색"></label><div id="conversation-list">'+creatives.map(person=>{const messages=uiConversation(person),last=messages.at(-1);return '<a class="conversation-item" href="#chat/'+person.id+'" data-conversation="'+person.id+'"'+(selected?.id===person.id?' aria-current="page"':'')+'>'+chatAvatar(person)+'<span><strong>'+person.name+'</strong><small>'+escapeHtml(last.text || "첨부파일")+'</small></span>'+(previewUnread.has(person.id)?'<b class="unread-pill" aria-label="읽지 않은 예시 메시지 1개">1</b>':'')+'</a>';}).join("")+'</div><p id="conversation-empty" class="section-note" hidden>검색 결과가 없어요.</p></aside><section class="conversation-main">'+(selected?
+    '<header class="conversation-header"><a class="mobile-conversation-back" href="#messages" aria-label="대화 목록으로">‹ 목록</a>'+chatAvatar(selected)+'<div><h2>'+selected.name+'</h2><p>예시 대화 · 실시간 연결 전</p></div><a class="text-link" href="#designer/'+selected.id+'">프로필</a></header><div class="conversation-context"><span>'+selected.service+'</span><a href="#quote/'+selected.id+'">견적서 보기</a></div><ol class="chat-log" aria-label="대화 내역" aria-live="polite"></ol><form id="chat-form" class="chat-composer"><label class="visually-hidden" for="chat-message">메시지</label><textarea id="chat-message" name="message" rows="2" maxlength="1500" placeholder="메시지를 입력해주세요"></textarea><div class="attachment-pending" id="attachment-pending"></div><p id="attachment-error" class="error" role="alert" hidden></p><div class="composer-actions"><label class="attach-control">＋ 파일 첨부<input id="chat-files" type="file" multiple accept="image/*,.pdf,.ai,.psd,.zip"></label><small>파일당 20MB · 최대 5개</small><button class="button primary" type="submit">보내기</button></div><p class="composer-note">첨부는 이 화면에서만 미리보기·다운로드되며 서버로 업로드되지 않아요.</p></form>':
+    '<div class="conversation-placeholder"><span aria-hidden="true">✉</span><h2>대화를 선택해주세요</h2><p>왼쪽 목록에서 디자이너를 선택하면<br>메시지와 견적을 확인할 수 있어요.</p></div>')+'</section></div>';
+  view.querySelector("#conversation-search").addEventListener("input",event=>{const query=event.target.value.trim().toLowerCase();let count=0;view.querySelectorAll("[data-conversation]").forEach(link=>{const person=creatives.find(p=>p.id===link.dataset.conversation);link.hidden=!(person.name+categoryName(person.category)).toLowerCase().includes(query);if(!link.hidden)count++;});view.querySelector("#conversation-empty").hidden=count>0;});
+  if(!selected)return;
+  const messages=uiConversation(selected),log=view.querySelector(".chat-log");let pending=[];
+  function renderLog() {
+    log.innerHTML='<li class="chat-day">예시 대화</li>'+messages.map(message=>'<li class="chat-message'+(message.mine?' mine':'')+'"><div class="chat-bubble">'+(message.text?'<p>'+escapeHtml(message.text)+'</p>':'')+(message.files||[]).map(file=>'<a class="chat-file" href="'+file.url+'" download="'+escapeHtml(file.name)+'">'+(file.type.startsWith("image/")?'<img src="'+file.url+'" alt="첨부 이미지 미리보기">':'<span aria-hidden="true">▤</span>')+'<span>'+escapeHtml(file.name)+'<small>'+number.format(Math.ceil(file.size/1024))+' KB · 다운로드</small></span></a>').join("")+'</div><small>'+new Intl.DateTimeFormat("ko-KR",{hour:"2-digit",minute:"2-digit"}).format(message.time)+(message.mine?' · 전송 미리보기':' · 예시 메시지')+'</small></li>').join("");
+    log.scrollTop=log.scrollHeight;
+  }
+  function renderPending(){view.querySelector("#attachment-pending").innerHTML=pending.map((file,i)=>'<span>'+escapeHtml(file.name)+'<button type="button" data-remove-file="'+i+'" aria-label="'+escapeHtml(file.name)+' 첨부 취소">×</button></span>').join("");}
+  view.querySelector("#chat-files").addEventListener("change",event=>{const error=view.querySelector("#attachment-error");error.hidden=true;for(const file of event.target.files){if(file.size>20*1024*1024 || pending.length>=5){error.textContent="파일당 20MB 이하, 한 번에 최대 5개까지 선택해주세요.";error.hidden=false;continue;}pending.push(file);}event.target.value="";renderPending();});
+  view.querySelector("#attachment-pending").addEventListener("click",event=>{const button=event.target.closest("[data-remove-file]");if(button){pending.splice(Number(button.dataset.removeFile),1);renderPending();}});
+  view.querySelector("#chat-form").addEventListener("submit",event=>{event.preventDefault();const input=event.currentTarget.elements.message;const text=input.value.trim();if(!text && !pending.length){input.focus();return;}const files=pending.map(file=>{const url=URL.createObjectURL(file);previewFiles.add(url);return {url,name:file.name,type:file.type,size:file.size};});messages.push({text,mine:true,time:new Date(),files});pending=[];input.value="";renderPending();renderLog();const item=view.querySelector('[data-conversation="'+selected.id+'"] small');item.textContent=text||"첨부파일";announce("이 화면에 예시 메시지를 추가했어요.");input.focus();});
+  renderLog();
+}
+window.addEventListener("beforeunload",()=>previewFiles.forEach(url=>URL.revokeObjectURL(url)));
+
+/* ===== home-art.js ===== */
+"use strict";
+
+// Original vector artwork for the ITDI homepage. All illustrations share one palette.
+const homeArtwork = {
+  work:'<ellipse cx="120" cy="147" rx="85" ry="10" fill="#173c3310" stroke="none"/><g transform="rotate(-8 92 83)"><rect x="38" y="34" width="119" height="99" rx="15" fill="#BBB0EA"/><rect x="48" y="23" width="119" height="99" rx="15" fill="#fff"/><path d="M49 47h117"/><circle cx="60" cy="36" r="2" fill="#243b35" stroke="none"/><circle cx="69" cy="36" r="2" fill="#243b35" stroke="none"/><rect x="61" y="60" width="38" height="45" rx="8" fill="#C5EBDD" stroke="none"/><path d="m68 94 11-18 12 18M110 68h37m-37 12h26m-26 12h18"/></g><g transform="rotate(10 174 108)"><rect x="146" y="69" width="55" height="75" rx="14" fill="#27B597"/><circle cx="173" cy="99" r="12" fill="#fff"/><path d="M164 122h18" stroke="#fff"/></g><path d="M26 39v12m-6-6h12m175-13 4 8 9 2-7 6 1 9-7-5-8 3 3-8-5-7 9-1Z" stroke="#8b7bb8"/>',
+  brief:'<ellipse cx="120" cy="147" rx="80" ry="10" fill="#173c3310" stroke="none"/><g transform="rotate(6 112 81)"><rect x="62" y="24" width="109" height="120" rx="16" fill="#fff"/><rect x="91" y="16" width="49" height="20" rx="8" fill="#27B597"/><rect x="79" y="52" width="16" height="16" rx="5" fill="#E7F4EE"/><path d="m83 59 4 4 6-8m13 5h45M80 83h69m-69 14h55m-55 14h38"/><path d="M151 122h.01" stroke-width="7" stroke="#BBB0EA"/></g><g transform="rotate(31 178 96)"><rect x="171" y="53" width="17" height="78" rx="7" fill="#BBB0EA"/><path d="m171 128 8 15 9-15" fill="#fff"/><path d="M172 66h15"/></g><path d="M39 53v16m-8-8h16m158-34 4-6m6 14h7" stroke="#8b7bb8"/>',
+  connect:'<ellipse cx="120" cy="148" rx="87" ry="10" fill="#173c3310" stroke="none"/><circle cx="89" cy="78" r="47" fill="#C5EBDD" stroke="none"/><circle cx="155" cy="88" r="47" fill="#E4DCF5" stroke="none"/><g transform="rotate(-30 120 82)"><rect x="44" y="57" width="88" height="47" rx="23.5" fill="#27B597"/><rect x="60" y="70" width="54" height="21" rx="10.5" fill="#fff"/><rect x="108" y="70" width="88" height="47" rx="23.5" fill="#BBB0EA"/><rect x="126" y="83" width="51" height="21" rx="10.5" fill="#fff"/><path d="M105 80h30" stroke="#243b35" stroke-width="9"/></g><path d="M187 30v16m-8-8h16M44 110l-7 6m12 4-2 8" stroke="#8b7bb8"/>',
+  shop:'<ellipse cx="120" cy="151" rx="86" ry="8" fill="#173c3310" stroke="none"/><rect x="52" y="53" width="136" height="93" rx="8" fill="#fff"/><path d="M50 53h140l-10-28H60Z" fill="#C5EBDD"/><path d="M50 53v10q12 18 24 0 12 18 24 0 12 18 24 0 12 18 24 0 12 18 24 0 10 15 20 0V53" fill="#27B597"/><path d="m80 26-6 27m34-27-2 27m31-27 2 27m29-27 6 27" stroke="#fff" stroke-width="7"/><rect x="69" y="85" width="50" height="42" rx="7" fill="#E7F4EE"/><rect x="136" y="85" width="34" height="61" rx="7" fill="#E4DCF5"/><path d="M143 116h.01" stroke-width="5"/><rect x="87" y="7" width="65" height="19" rx="7" fill="#fff"/><path d="M104 16h31M38 122v23m164-15v15"/><path d="M28 117q9-22 20 0-9 15-20 0m164 8q10-21 21 0-10 14-21 0" fill="#27B597"/>',
+  product:'<ellipse cx="120" cy="151" rx="86" ry="8" fill="#173c3310" stroke="none"/><rect x="53" y="54" width="75" height="91" rx="10" fill="#E4DCF5"/><path d="M53 76h75M80 54v20"/><rect x="70" y="89" width="42" height="30" rx="7" fill="#fff"/><path d="M80 100h22m-22 9h15"/><rect x="144" y="70" width="39" height="75" rx="11" fill="#C5EBDD"/><rect x="150" y="49" width="27" height="21" rx="6" fill="#fff"/><path d="M163 49V29h20"/><rect x="151" y="96" width="25" height="27" rx="5" fill="#fff"/><circle cx="110" cy="34" r="15" fill="#27B597"/><path d="m103 34 5 5 10-11" stroke="#fff"/><path d="M31 57v15m-7-7h14m164 31 7-4m-3 15h9" stroke="#8b7bb8"/>',
+  business:'<ellipse cx="120" cy="151" rx="85" ry="8" fill="#173c3310" stroke="none"/><rect x="46" y="27" width="145" height="99" rx="13" fill="#fff"/><path d="M47 48h143"/><circle cx="58" cy="38" r="2" fill="#243b35" stroke="none"/><circle cx="66" cy="38" r="2" fill="#243b35" stroke="none"/><rect x="112" y="63" width="58" height="39" rx="7" fill="#E7F4EE"/><path d="M123 77h34m-34 12h24M112 111h55"/><circle cx="79" cy="76" r="15" fill="#E4DCF5"/><path d="M63 77q0-27 17-23 19-1 15 22-8-5-11-15-6 14-21 16Z" fill="#243b35"/><path d="M54 124v-13q0-18 25-18t25 18v13" fill="#27B597"/><path d="M104 127v16m28-16v16m-43 2h58"/><path d="M200 56v16m-8-8h16" stroke="#8b7bb8"/>'
+};
+function homeIllustration(name) {
+  if (name === "connect") return '<span class="itdi-brand-symbol"><img src="assets/itdi-wordmark.png" alt="" width="1862" height="602"></span>';
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="170" viewBox="0 0 240 170" aria-hidden="true" focusable="false"><g stroke="#29463d" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none">'+homeArtwork[name]+'</g></svg>';
+}
+document.querySelectorAll("[data-home-art]").forEach(element=>{element.innerHTML=homeIllustration(element.dataset.homeArt);});
+
+function renderDesignerSpotlight(index,focusTab=false) {
+  const person=creatives[index];
+  const target=document.querySelector("#featured-grid");
+  let side = 0;
+  target.innerHTML='<div class="designer-picks" aria-label="디자이너 선택">'+creatives.map((item,i)=>'<button type="button" style="grid-column:'+(index===i?2:(side++===0?1:3))+';grid-row:1" data-designer-pick="'+i+'" aria-pressed="'+(index===i)+'"><span class="designer-pick-avatar pick-'+item.art+'" aria-hidden="true">'+art(item)+'</span><span>'+item.name+'</span></button>').join("")+'</div><article class="designer-spotlight" aria-live="polite"><div class="spotlight-copy"><span class="spotlight-label">'+categoryName(person.category)+' · '+person.role+'</span><h3>'+person.name+'</h3><p>'+person.intro+'</p><dl><div><dt>대표 작업</dt><dd>'+person.title+'</dd></div><div><dt>작업 범위</dt><dd>'+person.scope+'</dd></div></dl><p class="spotlight-demo">화면 검토용 예시 디자이너</p><div class="actions">'+spotlightAction("#designer/"+person.id,"프로필 보기")+spotlightAction("#work/"+person.id,"작업사례 보기","outline")+'</div></div></article>';
+  target.querySelectorAll("[data-designer-pick]").forEach(button=>button.addEventListener("click",()=>renderDesignerSpotlight(Number(button.dataset.designerPick),true)));
+  if(focusTab)target.querySelector('[data-designer-pick="'+index+'"]').focus({preventScroll:true});
+}
+
+function spotlightAction(href, label, style = "primary") {
+  return '<a class="button ' + style + '" href="' + href + '">' + label + '</a>';
+}
+
+/* ===== app.js ===== */
 "use strict";
 
 const categories = [

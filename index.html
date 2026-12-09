@@ -6,18 +6,15 @@
   <meta name="description" content="필요한 디자인을 설명하고, 작업을 둘러보고, 프로젝트를 의뢰하는 잇디의 웹사이트 초안입니다.">
   <title>잇디 — 디자인과 사람을 잇다</title>
   <link rel="icon" href="assets/itdi-logo-transparent.png" type="image/png">
-  <script src="theme.js"></script>
-  <link rel="stylesheet" href="styles.css?v=20261123-icons2">
-  <link rel="stylesheet" href="playful.css?v=20261123-case">
-  <link rel="stylesheet" href="marketplace.css?v=20261128-discovery">
-  <script defer src="category-icons.js?v=20261127-lavender"></script>
-  <link rel="stylesheet" href="account-ui.css?v=20261130-account">
-  <link rel="stylesheet" href="expressive-home.css?v=20261207-cardcolors">
-  <link rel="stylesheet" href="detail-polish.css?v=20261207-pillcontrast">
-  <link rel="stylesheet" href="clean-entry.css?v=20261207-cleancards">
-  <script defer src="account-ui.js?v=20261130-account"></script>
-  <script defer src="home-art.js?v=20261207-buttonlabels"></script>
-  <script defer src="app.js?v=20261207-projectarrows"></script>
+  <script>
+"use strict";
+
+if (new URLSearchParams(location.search).get("theme") === "blue") {
+  document.documentElement.dataset.theme = "blue";
+}
+  </script>
+  <link rel="stylesheet" href="styles.css?v=20261209-consolidated">
+  <script defer src="app.js?v=20261209-consolidated"></script>
 </head>
 <body>
   <a class="skip" href="#main">본문 바로가기</a>
