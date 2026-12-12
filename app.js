@@ -64,7 +64,7 @@ const previewRequests = [
   {id:"web",person:"field",type:"문의",title:"모바일 쇼핑몰 디자인 문의",body:"상품 탐색 화면과 상세 화면을 함께 의뢰할 수 있을까요?",budget:"협의",period:"일정 협의",replies:[{text:"네, 필요한 화면 범위를 먼저 함께 정리해볼 수 있어요.",mine:false}]}
 ];
 function safeRole(role) { return Object.hasOwn(previewRoles,role) ? role : "client"; }
-function previewNotice() { return '<p class="notice">디자인 검토용 예시예요. 실제 계정·서버와 연결되지 않으며, 수정·대화·첨부 내용은 새로고침 전까지만 유지돼요.</p>'; }
+function previewNotice() { return '<p class="notice">디자인 검토용 화면이에요. 실제 계정·서버와 연결되지 않으며, 수정·대화·첨부 내용은 새로고침 전까지만 유지돼요.</p>'; }
 function profileFor(role) {
   if (!previewProfiles[role]) previewProfiles[role] = {name:role === "studio" ? "잇디 스튜디오" : role === "designer" ? "김디자인" : "김고객",headline:"브랜드의 이야기를 디자인합니다.",bio:"필요한 작업을 함께 살펴보고 어울리는 디자인을 제안해요.",region:"대전",career:"3",tools:"Figma, Illustrator",specialties:["0"],available:true};
   return previewProfiles[role];
@@ -77,12 +77,12 @@ function accountShell(role,active,title,content) {
   const profile = profileFor(role);
   view.innerHTML = heading("MY ITDI",title,"의뢰와 작업, 대화를 한곳에서 관리하세요.") + previewNotice() +
     '<nav class="role-preview" aria-label="회원 유형 미리보기"><span>회원 유형 미리보기</span>' + Object.entries(previewRoles).map(([key,label])=>'<a href="#my/'+key+'"'+(key===role?' aria-current="page"':'')+'>'+label+'</a>').join("")+'</nav>' +
-    '<div class="account-layout"><aside class="account-sidebar"><div class="account-identity"><span class="account-avatar" aria-hidden="true">'+escapeHtml(profile.name.slice(0,1))+'</span><strong>'+escapeHtml(profile.name)+'</strong><small>'+previewRoles[role]+' · 예시 계정</small></div><nav aria-label="마이페이지 메뉴">'+previewMenus[role].map(([key,label])=>'<a href="'+accountHref(key,role)+'"'+(active===key?' aria-current="page"':'')+'>'+label+'</a>').join("")+'</nav></aside><div class="account-body">'+content+'</div></div>';
+    '<div class="account-layout"><aside class="account-sidebar"><div class="account-identity"><span class="account-avatar" aria-hidden="true">'+escapeHtml(profile.name.slice(0,1))+'</span><strong>'+escapeHtml(profile.name)+'</strong><small>'+previewRoles[role]+'</small></div><nav aria-label="마이페이지 메뉴">'+previewMenus[role].map(([key,label])=>'<a href="'+accountHref(key,role)+'"'+(active===key?' aria-current="page"':'')+'>'+label+'</a>').join("")+'</nav></aside><div class="account-body">'+content+'</div></div>';
 }
 function myPage(role) {
   role=safeRole(role);
   const count=role === "client" ? draftProjects.length : previewRequests.length;
-  accountShell(role,"overview","마이페이지",'<section class="account-welcome"><p class="eyebrow">'+previewRoles[role]+' WORKSPACE</p><h2>'+escapeHtml(profileFor(role).name)+'님, 반가워요.</h2><p>'+ (role === "client" ? '필요한 디자인을 의뢰하고 디자이너와 대화를 이어가세요.' : '나의 작업을 소개하고 새로운 프로젝트를 만나보세요.')+'</p>'+action(role === "client" ? "#request" : accountHref("profile",role),role === "client" ? "새 프로젝트 의뢰" : "프로필 관리")+'</section><div class="account-stats"><a href="'+accountHref(role === "client" ? "projects" : "requests",role)+'"><span>'+(role === "client"?'이 탭의 내 프로젝트':'받은 문의 예시')+'</span><strong>'+count+'</strong></a><a href="#messages"><span>새 메시지 예시</span><strong>'+previewUnread.size+'</strong></a><a href="'+accountHref("orders",role)+'"><span>수락한 견적 예시</span><strong>'+demoOrders.size+'</strong></a></div><section><div class="account-section-head"><h2>빠른 관리</h2><span>필요한 메뉴로 바로 이동하세요.</span></div><div class="account-shortcuts">'+previewMenus[role].filter(([key])=>!["overview","settings"].includes(key)).map(([key,label])=>'<a href="'+accountHref(key,role)+'"><span class="shortcut-mark" aria-hidden="true">'+({profile:"◉",messages:"✉",portfolio:"▧",requests:"▤",projects:"▦",services:"◇",orders:"▣",team:"♧",payouts:"₩"}[key]||"○")+'</span><strong>'+label+'</strong><small>'+({profile:"소개와 전문 분야를 정리해요",messages:"진행 중인 대화를 이어가요",portfolio:"대표 작업을 확인해요",requests:"문의 내용과 답변을 확인해요",projects:"프로젝트와 제안을 살펴봐요",services:"등록한 서비스를 확인해요",orders:"견적과 작업 흐름을 확인해요",team:"팀 구성을 관리해요",payouts:"정산 화면을 확인해요"}[key]||"")+'</small></a>').join("")+'</div></section>');
+  accountShell(role,"overview","마이페이지",'<section class="account-welcome"><p class="eyebrow">'+previewRoles[role]+' WORKSPACE</p><h2>'+escapeHtml(profileFor(role).name)+'님, 반가워요.</h2><p>'+ (role === "client" ? '필요한 디자인을 의뢰하고 디자이너와 대화를 이어가세요.' : '나의 작업을 소개하고 새로운 프로젝트를 만나보세요.')+'</p>'+action(role === "client" ? "#request" : accountHref("profile",role),role === "client" ? "새 프로젝트 의뢰" : "프로필 관리")+'</section><div class="account-stats"><a href="'+accountHref(role === "client" ? "projects" : "requests",role)+'"><span>'+(role === "client"?'이 탭의 내 프로젝트':'받은 문의')+'</span><strong>'+count+'</strong></a><a href="#messages"><span>새 메시지</span><strong>'+previewUnread.size+'</strong></a><a href="'+accountHref("orders",role)+'"><span>수락한 견적</span><strong>'+demoOrders.size+'</strong></a></div><section><div class="account-section-head"><h2>빠른 관리</h2><span>필요한 메뉴로 바로 이동하세요.</span></div><div class="account-shortcuts">'+previewMenus[role].filter(([key])=>!["overview","settings"].includes(key)).map(([key,label])=>'<a href="'+accountHref(key,role)+'"><span class="shortcut-mark" aria-hidden="true">'+({profile:"◉",messages:"✉",portfolio:"▧",requests:"▤",projects:"▦",services:"◇",orders:"▣",team:"♧",payouts:"₩"}[key]||"○")+'</span><strong>'+label+'</strong><small>'+({profile:"소개와 전문 분야를 정리해요",messages:"진행 중인 대화를 이어가요",portfolio:"대표 작업을 확인해요",requests:"문의 내용과 답변을 확인해요",projects:"프로젝트와 제안을 살펴봐요",services:"등록한 서비스를 확인해요",orders:"견적과 작업 흐름을 확인해요",team:"팀 구성을 관리해요",payouts:"정산 화면을 확인해요"}[key]||"")+'</small></a>').join("")+'</div></section>');
 }
 function managePage(key,role) {
   role=safeRole(role);
@@ -93,13 +93,13 @@ function managePage(key,role) {
   if(key==="profile" || key==="settings") {
     content='<form id="profile-preview-form" class="panel form-fields"><h2>'+titles[key]+'</h2><label class="field">'+(role==="studio"?'스튜디오명':'활동명')+'<input name="name" required maxlength="40" value="'+escapeHtml(p.name)+'"></label>'+
       (key==="profile"?'<label class="field">한 줄 소개<input name="headline" maxlength="100" value="'+escapeHtml(p.headline)+'"></label><label class="field">상세 소개<textarea name="bio" rows="4" maxlength="1500">'+escapeHtml(p.bio)+'</textarea></label><fieldset class="specialty-fields"><legend>전문 분야</legend>'+categories.map(([label],i)=>'<label><input type="checkbox" name="specialties" value="'+i+'"'+(p.specialties.includes(String(i))?' checked':'')+'>'+label+'</label>').join("")+'</fieldset><div class="form-row"><label class="field">활동 지역<input name="region" maxlength="50" value="'+escapeHtml(p.region)+'"></label><label class="field">경력 (년)<input type="number" name="career" min="0" max="80" value="'+escapeHtml(p.career)+'"></label></div><label class="field">사용 도구<input name="tools" maxlength="150" value="'+escapeHtml(p.tools)+'"></label><label class="available-check"><input name="available" type="checkbox"'+(p.available?' checked':'')+'> 현재 작업 의뢰를 받을 수 있어요</label>':'<p class="section-note">계정 비밀번호나 실제 개인정보는 이 검토 화면에서 입력받지 않아요.</p>')+
-      '<p id="profile-result" role="status"></p><div><button class="button primary" type="submit">예시 정보 저장</button></div></form>';
+      '<p id="profile-result" role="status"></p><div><button class="button primary" type="submit">정보 저장</button></div></form>';
   } else if(key==="portfolio" || key==="services") {
-    content='<section><div class="account-section-head"><h2>'+titles[key]+'</h2><span>기존 예시 데이터</span></div><p class="notice">아래 카드는 관리 화면 검토용이에요. 등록·수정·공개 처리는 베타 서비스 연결 후 사용할 수 있어요.</p><div class="card-grid">'+creatives.map(person=>creativeCard(person,key==="portfolio"?"portfolio":"services")).join("")+'</div></section>';
+    content='<section><div class="account-section-head"><h2>'+titles[key]+'</h2><span>작업 목록</span></div><p class="notice">아래 카드는 관리 화면 검토용이에요. 등록·수정·공개 처리는 베타 서비스 연결 후 사용할 수 있어요.</p><div class="card-grid">'+creatives.map(person=>creativeCard(person,key==="portfolio"?"portfolio":"services")).join("")+'</div></section>';
   } else if(key==="orders") {
-    content='<section class="panel"><h2>'+titles[key]+'</h2><p>견적을 수락한 작업을 확인하세요.</p>'+([...demoOrders].length ? [...demoOrders].map(id=>{const person=creatives.find(item=>item.id===id);return '<div class="account-list-row"><div><strong>'+person.service+'</strong><p>'+person.name+' · 작업 대기</p></div>'+action("#order/"+id,"주문 보기","outline")+'</div>';}).join(""):'<div class="account-empty"><p>아직 수락한 예시 견적이 없어요.</p>'+action("#quote/morning","예시 견적서 보기","outline")+'</div>')+'</section>';
+    content='<section class="panel"><h2>'+titles[key]+'</h2><p>견적을 수락한 작업을 확인하세요.</p>'+([...demoOrders].length ? [...demoOrders].map(id=>{const person=creatives.find(item=>item.id===id);return '<div class="account-list-row"><div><strong>'+person.service+'</strong><p>'+person.name+' · 작업 대기</p></div>'+action("#order/"+id,"주문 보기","outline")+'</div>';}).join(""):'<div class="account-empty"><p>아직 수락한 견적이 없어요.</p>'+action("#quote/morning","견적서 보기","outline")+'</div>')+'</section>';
   } else if(key==="team") {
-    content='<section class="panel"><h2>함께하는 팀원</h2><p class="section-note">실제 초대를 발송하지 않는 팀 구성 미리보기예요.</p><div class="account-list-row"><div><strong>'+escapeHtml(p.name)+'</strong><p>대표 · 관리자</p></div></div>'+previewTeams.map(name=>'<div class="account-list-row"><strong>'+escapeHtml(name)+'</strong><span>예시 팀원</span></div>').join("")+'<form id="team-preview-form" class="form-fields"><label class="field">예시 팀원 이름<input name="name" maxlength="40" required></label><div><button class="button outline" type="submit">예시 팀원 추가</button></div></form></section>';
+    content='<section class="panel"><h2>함께하는 팀원</h2><p class="section-note">실제 초대를 발송하지 않는 팀 구성 미리보기예요.</p><div class="account-list-row"><div><strong>'+escapeHtml(p.name)+'</strong><p>대표 · 관리자</p></div></div>'+previewTeams.map(name=>'<div class="account-list-row"><strong>'+escapeHtml(name)+'</strong><span>팀원</span></div>').join("")+'<form id="team-preview-form" class="form-fields"><label class="field">팀원 이름<input name="name" maxlength="40" required></label><div><button class="button outline" type="submit">팀원 추가</button></div></form></section>';
   } else {
     content='<section class="panel"><h2>정산 내역</h2><div class="account-empty"><span class="empty-symbol" aria-hidden="true">₩</span><h3>아직 정산 내역이 없어요</h3><p>현재 초안에는 실제 결제·매출 데이터가 연결되어 있지 않아요.</p></div></section>';
   }
@@ -109,22 +109,22 @@ function managePage(key,role) {
     if(!f.elements.name.value.trim()) { f.elements.name.setCustomValidity("활동명을 입력해주세요.");f.elements.name.reportValidity();return; }
     p.name=f.elements.name.value.trim();
     if(key==="profile"){for(const field of ["headline","bio","region","career","tools"])p[field]=f.elements[field].value.trim();p.specialties=[...f.querySelectorAll('[name="specialties"]:checked')].map(input=>input.value);p.available=f.elements.available.checked;}
-    view.querySelector("#profile-result").textContent="예시 정보를 저장했어요. 새로고침 전까지 유지돼요.";
+    view.querySelector("#profile-result").textContent="정보를 저장했어요. 새로고침 전까지 유지돼요.";
     view.querySelector(".account-identity strong").textContent=p.name;
     view.querySelector(".account-avatar").textContent=p.name.slice(0,1);
   });
   view.querySelector('#profile-preview-form [name="name"]')?.addEventListener("input",event=>event.target.setCustomValidity(""));
-  view.querySelector("#team-preview-form")?.addEventListener("submit",event=>{event.preventDefault();const name=event.currentTarget.elements.name.value.trim();if(!name)return;previewTeams.push(name);managePage("team",role);announce("예시 팀원을 추가했어요.");});
+  view.querySelector("#team-preview-form")?.addEventListener("submit",event=>{event.preventDefault();const name=event.currentTarget.elements.name.value.trim();if(!name)return;previewTeams.push(name);managePage("team",role);announce("팀원을 추가했어요.");});
 }
 function requestInbox(role,filter="all") {
   role=safeRole(role);
   const items=previewRequests.filter(item=>filter!=="waiting" || !item.replies.length);
-  accountShell(role,"requests",role==="client"?"보낸 문의·견적":"받은 문의·견적",'<section><div class="account-section-head"><h2>문의함</h2><span>예시 문의 '+previewRequests.length+'건</span></div><nav class="trade-tabs" aria-label="문의 상태"><a href="#requests/'+role+'/all"'+(filter!=="waiting"?' aria-current="page"':'')+'>전체</a><a href="#requests/'+role+'/waiting"'+(filter==="waiting"?' aria-current="page"':'')+'>답변 대기</a></nav>'+(items.length?items.map(item=>'<article class="panel inbox-card"><div><span class="tag">'+item.type+'</span><span class="inbox-status">'+(item.replies.length?"답변 있음":"답변 대기")+'</span><h3>'+item.title+'</h3><p>'+creatives.find(p=>p.id===item.person).name+' · 예시 문의</p><p>'+item.body+'</p></div>'+action("#request-detail/"+item.id+"/"+role,"상세·답변 보기","outline")+'</article>').join(""):'<div class="empty"><h3>답변 대기 중인 문의가 없어요</h3></div>')+'</section>');
+  accountShell(role,"requests",role==="client"?"보낸 문의·견적":"받은 문의·견적",'<section><div class="account-section-head"><h2>문의함</h2><span>문의 '+previewRequests.length+'건</span></div><nav class="trade-tabs" aria-label="문의 상태"><a href="#requests/'+role+'/all"'+(filter!=="waiting"?' aria-current="page"':'')+'>전체</a><a href="#requests/'+role+'/waiting"'+(filter==="waiting"?' aria-current="page"':'')+'>답변 대기</a></nav>'+(items.length?items.map(item=>'<article class="panel inbox-card"><div><span class="tag">'+item.type+'</span><span class="inbox-status">'+(item.replies.length?"답변 있음":"답변 대기")+'</span><h3>'+item.title+'</h3><p>'+creatives.find(p=>p.id===item.person).name+'</p><p>'+item.body+'</p></div>'+action("#request-detail/"+item.id+"/"+role,"상세·답변 보기","outline")+'</article>').join(""):'<div class="empty"><h3>답변 대기 중인 문의가 없어요</h3></div>')+'</section>');
 }
 function requestThread(id,role) {
   role=safeRole(role);const item=previewRequests.find(r=>r.id===id);if(!item)return missing();
-  accountShell(role,"requests","문의 상세",'<div class="actions">'+action("#requests/"+role,"문의함으로","outline")+action("#chat/"+item.person,"채팅으로 이어가기","outline")+'</div><section class="panel form-fields"><span class="tag">'+item.type+'</span><h2>'+item.title+'</h2><p>'+item.body+'</p><dl class="summary"><div><dt>예산</dt><dd>'+item.budget+'</dd></div><div><dt>희망 완료일</dt><dd>'+item.period+'</dd></div></dl></section><section class="panel"><h2>답변 내역</h2><ol class="inbox-replies">'+item.replies.map(reply=>'<li><strong>'+(reply.mine?"내 답변":"예시 답변")+'</strong><p>'+escapeHtml(reply.text)+'</p></li>').join("")+'</ol>'+(!item.replies.length?'<p class="section-note">아직 답변이 없어요.</p>':'')+'<form id="inbox-reply-form" class="form-fields"><label class="field">답변 작성<textarea name="message" required maxlength="1500" rows="3"></textarea></label><div><button class="button primary" type="submit">예시 답변 남기기</button></div></form></section>');
-  view.querySelector("#inbox-reply-form").addEventListener("submit",event=>{event.preventDefault();const text=event.currentTarget.elements.message.value.trim();if(!text)return;item.replies.push({text,mine:true});requestThread(id,role);announce("예시 답변을 남겼어요. 실제로 전송되지는 않아요.");});
+  accountShell(role,"requests","문의 상세",'<div class="actions">'+action("#requests/"+role,"문의함으로","outline")+action("#chat/"+item.person,"채팅으로 이어가기","outline")+'</div><section class="panel form-fields"><span class="tag">'+item.type+'</span><h2>'+item.title+'</h2><p>'+item.body+'</p><dl class="summary"><div><dt>예산</dt><dd>'+item.budget+'</dd></div><div><dt>희망 완료일</dt><dd>'+item.period+'</dd></div></dl></section><section class="panel"><h2>답변 내역</h2><ol class="inbox-replies">'+item.replies.map(reply=>'<li><strong>'+(reply.mine?"내 답변":"답변")+'</strong><p>'+escapeHtml(reply.text)+'</p></li>').join("")+'</ol>'+(!item.replies.length?'<p class="section-note">아직 답변이 없어요.</p>':'')+'<form id="inbox-reply-form" class="form-fields"><label class="field">답변 작성<textarea name="message" required maxlength="1500" rows="3"></textarea></label><div><button class="button primary" type="submit">답변 남기기</button></div></form></section>');
+  view.querySelector("#inbox-reply-form").addEventListener("submit",event=>{event.preventDefault();const text=event.currentTarget.elements.message.value.trim();if(!text)return;item.replies.push({text,mine:true});requestThread(id,role);announce("답변을 남겼어요. 실제로 전송되지는 않아요.");});
 }
 function uiConversation(person) {
   const messages=conversation(person);
@@ -137,20 +137,20 @@ function messagesPage(id) {
   if(id && !selected)return missing();
   if(selected)previewUnread.delete(selected.id);
   view.innerHTML=heading("MESSAGES","메시지","의뢰부터 납품까지, 필요한 이야기를 이어가세요.")+previewNotice()+
-    '<div class="messenger'+(selected?' has-conversation':'')+'"><aside class="conversation-sidebar"><div class="conversation-sidebar-head"><h2>대화 목록</h2><span>'+creatives.length+'</span></div><label class="field conversation-search"><span class="visually-hidden">대화 상대 검색</span><input type="search" id="conversation-search" placeholder="이름이나 분야 검색"></label><div id="conversation-list">'+creatives.map(person=>{const messages=uiConversation(person),last=messages.at(-1);return '<a class="conversation-item" href="#chat/'+person.id+'" data-conversation="'+person.id+'"'+(selected?.id===person.id?' aria-current="page"':'')+'>'+chatAvatar(person)+'<span><strong>'+person.name+'</strong><small>'+escapeHtml(last.text || "첨부파일")+'</small></span>'+(previewUnread.has(person.id)?'<b class="unread-pill" aria-label="읽지 않은 예시 메시지 1개">1</b>':'')+'</a>';}).join("")+'</div><p id="conversation-empty" class="section-note" hidden>검색 결과가 없어요.</p></aside><section class="conversation-main">'+(selected?
-    '<header class="conversation-header"><a class="mobile-conversation-back" href="#messages" aria-label="대화 목록으로">‹ 목록</a>'+chatAvatar(selected)+'<div><h2>'+selected.name+'</h2><p>예시 대화 · 실시간 연결 전</p></div><a class="text-link" href="#designer/'+selected.id+'">프로필</a></header><div class="conversation-context"><span>'+selected.service+'</span><a href="#quote/'+selected.id+'">견적서 보기</a></div><ol class="chat-log" aria-label="대화 내역" aria-live="polite"></ol><form id="chat-form" class="chat-composer"><label class="visually-hidden" for="chat-message">메시지</label><textarea id="chat-message" name="message" rows="2" maxlength="1500" placeholder="메시지를 입력해주세요"></textarea><div class="attachment-pending" id="attachment-pending"></div><p id="attachment-error" class="error" role="alert" hidden></p><div class="composer-actions"><label class="attach-control">＋ 파일 첨부<input id="chat-files" type="file" multiple accept="image/*,.pdf,.ai,.psd,.zip"></label><small>파일당 20MB · 최대 5개</small><button class="button primary" type="submit">보내기</button></div><p class="composer-note">첨부는 이 화면에서만 미리보기·다운로드되며 서버로 업로드되지 않아요.</p></form>':
+    '<div class="messenger'+(selected?' has-conversation':'')+'"><aside class="conversation-sidebar"><div class="conversation-sidebar-head"><h2>대화 목록</h2><span>'+creatives.length+'</span></div><label class="field conversation-search"><span class="visually-hidden">대화 상대 검색</span><input type="search" id="conversation-search" placeholder="이름이나 분야 검색"></label><div id="conversation-list">'+creatives.map(person=>{const messages=uiConversation(person),last=messages.at(-1);return '<a class="conversation-item" href="#chat/'+person.id+'" data-conversation="'+person.id+'"'+(selected?.id===person.id?' aria-current="page"':'')+'>'+chatAvatar(person)+'<span><strong>'+person.name+'</strong><small>'+escapeHtml(last.text || "첨부파일")+'</small></span>'+(previewUnread.has(person.id)?'<b class="unread-pill" aria-label="읽지 않은 메시지 1개">1</b>':'')+'</a>';}).join("")+'</div><p id="conversation-empty" class="section-note" hidden>검색 결과가 없어요.</p></aside><section class="conversation-main">'+(selected?
+    '<header class="conversation-header"><a class="mobile-conversation-back" href="#messages" aria-label="대화 목록으로">‹ 목록</a>'+chatAvatar(selected)+'<div><h2>'+selected.name+'</h2><p>실시간 연결 전</p></div><a class="text-link" href="#designer/'+selected.id+'">프로필</a></header><div class="conversation-context"><span>'+selected.service+'</span><a href="#quote/'+selected.id+'">견적서 보기</a></div><ol class="chat-log" aria-label="대화 내역" aria-live="polite"></ol><form id="chat-form" class="chat-composer"><label class="visually-hidden" for="chat-message">메시지</label><textarea id="chat-message" name="message" rows="2" maxlength="1500" placeholder="메시지를 입력해주세요"></textarea><div class="attachment-pending" id="attachment-pending"></div><p id="attachment-error" class="error" role="alert" hidden></p><div class="composer-actions"><label class="attach-control">＋ 파일 첨부<input id="chat-files" type="file" multiple accept="image/*,.pdf,.ai,.psd,.zip"></label><small>파일당 20MB · 최대 5개</small><button class="button primary" type="submit">보내기</button></div><p class="composer-note">첨부는 이 화면에서만 미리보기·다운로드되며 서버로 업로드되지 않아요.</p></form>':
     '<div class="conversation-placeholder"><span aria-hidden="true">✉</span><h2>대화를 선택해주세요</h2><p>왼쪽 목록에서 디자이너를 선택하면<br>메시지와 견적을 확인할 수 있어요.</p></div>')+'</section></div>';
   view.querySelector("#conversation-search").addEventListener("input",event=>{const query=event.target.value.trim().toLowerCase();let count=0;view.querySelectorAll("[data-conversation]").forEach(link=>{const person=creatives.find(p=>p.id===link.dataset.conversation);link.hidden=!(person.name+categoryName(person.category)).toLowerCase().includes(query);if(!link.hidden)count++;});view.querySelector("#conversation-empty").hidden=count>0;});
   if(!selected)return;
   const messages=uiConversation(selected),log=view.querySelector(".chat-log");let pending=[];
   function renderLog() {
-    log.innerHTML='<li class="chat-day">예시 대화</li>'+messages.map(message=>'<li class="chat-message'+(message.mine?' mine':'')+'"><div class="chat-bubble">'+(message.text?'<p>'+escapeHtml(message.text)+'</p>':'')+(message.files||[]).map(file=>'<a class="chat-file" href="'+file.url+'" download="'+escapeHtml(file.name)+'">'+(file.type.startsWith("image/")?'<img src="'+file.url+'" alt="첨부 이미지 미리보기">':'<span aria-hidden="true">▤</span>')+'<span>'+escapeHtml(file.name)+'<small>'+number.format(Math.ceil(file.size/1024))+' KB · 다운로드</small></span></a>').join("")+'</div><small>'+new Intl.DateTimeFormat("ko-KR",{hour:"2-digit",minute:"2-digit"}).format(message.time)+(message.mine?' · 전송 미리보기':' · 예시 메시지')+'</small></li>').join("");
+    log.innerHTML=''+messages.map(message=>'<li class="chat-message'+(message.mine?' mine':'')+'"><div class="chat-bubble">'+(message.text?'<p>'+escapeHtml(message.text)+'</p>':'')+(message.files||[]).map(file=>'<a class="chat-file" href="'+file.url+'" download="'+escapeHtml(file.name)+'">'+(file.type.startsWith("image/")?'<img src="'+file.url+'" alt="첨부 이미지 미리보기">':'<span aria-hidden="true">▤</span>')+'<span>'+escapeHtml(file.name)+'<small>'+number.format(Math.ceil(file.size/1024))+' KB · 다운로드</small></span></a>').join("")+'</div><small>'+new Intl.DateTimeFormat("ko-KR",{hour:"2-digit",minute:"2-digit"}).format(message.time)+(message.mine?' · 전송 미리보기':'')+'</small></li>').join("");
     log.scrollTop=log.scrollHeight;
   }
   function renderPending(){view.querySelector("#attachment-pending").innerHTML=pending.map((file,i)=>'<span>'+escapeHtml(file.name)+'<button type="button" data-remove-file="'+i+'" aria-label="'+escapeHtml(file.name)+' 첨부 취소">×</button></span>').join("");}
   view.querySelector("#chat-files").addEventListener("change",event=>{const error=view.querySelector("#attachment-error");error.hidden=true;for(const file of event.target.files){if(file.size>20*1024*1024 || pending.length>=5){error.textContent="파일당 20MB 이하, 한 번에 최대 5개까지 선택해주세요.";error.hidden=false;continue;}pending.push(file);}event.target.value="";renderPending();});
   view.querySelector("#attachment-pending").addEventListener("click",event=>{const button=event.target.closest("[data-remove-file]");if(button){pending.splice(Number(button.dataset.removeFile),1);renderPending();}});
-  view.querySelector("#chat-form").addEventListener("submit",event=>{event.preventDefault();const input=event.currentTarget.elements.message;const text=input.value.trim();if(!text && !pending.length){input.focus();return;}const files=pending.map(file=>{const url=URL.createObjectURL(file);previewFiles.add(url);return {url,name:file.name,type:file.type,size:file.size};});messages.push({text,mine:true,time:new Date(),files});pending=[];input.value="";renderPending();renderLog();const item=view.querySelector('[data-conversation="'+selected.id+'"] small');item.textContent=text||"첨부파일";announce("이 화면에 예시 메시지를 추가했어요.");input.focus();});
+  view.querySelector("#chat-form").addEventListener("submit",event=>{event.preventDefault();const input=event.currentTarget.elements.message;const text=input.value.trim();if(!text && !pending.length){input.focus();return;}const files=pending.map(file=>{const url=URL.createObjectURL(file);previewFiles.add(url);return {url,name:file.name,type:file.type,size:file.size};});messages.push({text,mine:true,time:new Date(),files});pending=[];input.value="";renderPending();renderLog();const item=view.querySelector('[data-conversation="'+selected.id+'"] small');item.textContent=text||"첨부파일";announce("이 화면에 메시지를 추가했어요.");input.focus();});
   renderLog();
 }
 window.addEventListener("beforeunload",()=>previewFiles.forEach(url=>URL.revokeObjectURL(url)));
@@ -189,7 +189,7 @@ function renderDesignerSpotlight(index,focusTab=false) {
   const person=creatives[index];
   const target=document.querySelector("#featured-grid");
   const picks=[-2,-1,0,1,2].map(offset=>({offset,i:(index+offset+creatives.length)%creatives.length}));
-  target.innerHTML='<div class="designer-picks" aria-label="디자이너 선택">'+picks.map(({offset,i})=>{const item=creatives[i];return '<button type="button" data-designer-pick="'+i+'" data-pick-offset="'+offset+'" aria-label="'+item.name+' 선택" aria-pressed="'+(offset===0)+'"><span class="designer-pick-avatar pick-'+item.art+'" aria-hidden="true">'+art(item)+'</span><span>'+item.name+'</span></button>';}).join("")+'</div><article class="designer-spotlight" aria-live="polite"><div class="spotlight-copy"><span class="spotlight-label">'+categoryName(person.category)+' · '+person.role+'</span><h3>'+person.name+'</h3><p>'+person.intro+'</p><dl><div><dt>대표 작업</dt><dd>'+person.title+'</dd></div><div><dt>작업 범위</dt><dd>'+person.scope+'</dd></div></dl><p class="spotlight-demo">화면 검토용 예시 디자이너</p><div class="actions">'+spotlightAction("#designer/"+person.id,"프로필 보기")+spotlightAction("#work/"+person.id,"작업사례 보기","outline")+'</div></div></article>';
+  target.innerHTML='<div class="designer-picks" aria-label="디자이너 선택">'+picks.map(({offset,i})=>{const item=creatives[i];return '<button type="button" data-designer-pick="'+i+'" data-pick-offset="'+offset+'" aria-label="'+item.name+' 선택" aria-pressed="'+(offset===0)+'"><span class="designer-pick-avatar pick-'+item.art+'" aria-hidden="true">'+art(item)+'</span><span>'+item.name+'</span></button>';}).join("")+'</div><article class="designer-spotlight" aria-live="polite"><div class="spotlight-copy"><span class="spotlight-label">'+categoryName(person.category)+' · '+person.role+'</span><h3>'+person.name+'</h3><p>'+person.intro+'</p><dl><div><dt>대표 작업</dt><dd>'+person.title+'</dd></div><div><dt>작업 범위</dt><dd>'+person.scope+'</dd></div></dl><div class="actions">'+spotlightAction("#designer/"+person.id,"프로필 보기")+spotlightAction("#work/"+person.id,"작업사례 보기","outline")+'</div></div></article>';
   target.querySelectorAll("[data-designer-pick]").forEach(button=>button.addEventListener("click",()=>renderDesignerSpotlight(Number(button.dataset.designerPick),true)));
   if(focusTab)target.querySelector('[data-pick-offset="0"]').focus({preventScroll:true});
 }
@@ -349,9 +349,9 @@ function heading(code, title, description, back = "home", backLabel = "홈으로
 
 function art(person) {
   const image = person.art === "coffee"
-    ? '<img src="assets/morning-fold.png" alt="커피 컵, 원두 봉투, 메뉴 카드로 구성한 카페 브랜딩 예시" loading="lazy">'
+    ? '<img src="assets/morning-fold.png" alt="커피 컵, 원두 봉투, 메뉴 카드로 구성한 카페 브랜딩 작업" loading="lazy">'
     : posters[person.art];
-  return '<div class="work-art ' + person.art + '">' + image + '<span>예시 작업</span></div>';
+  return '<div class="work-art ' + person.art + '">' + image + '</div>';
 }
 
 function creativeCard(person, type) {
@@ -395,7 +395,7 @@ function catalog(type, category = "") {
     '</div><label class="field portfolio-select">전체 분야<select id="catalog-category">' + categoryOptions(category) + '</select></label></div></div>' +
     '<div class="portfolio-list-heading"><h2>다양한 작업을 만나보세요</h2><p id="portfolio-count"></p></div>'
     : heading(...content[type]) +
-    '<p class="notice">디자인 초안에 사용한 예시 데이터예요.</p><div class="filters">' +
+    '<div class="filters">' +
     '<label class="field">검색<input type="search" id="catalog-search" placeholder="이름, 분야, 작업명 검색"></label>' +
     '<label class="field">분야<select id="catalog-category">' + categoryOptions(category) + '</select></label></div>') +
     '<div id="catalog-results" aria-live="polite" class="' + (isPortfolio ? "portfolio-gallery" : "") + '"></div>' + (isPortfolio ? '</div>' : '');
@@ -411,9 +411,9 @@ function catalog(type, category = "") {
     });
     results.innerHTML = matches.length
       ? '<div class="card-grid">' + matches.map(person => creativeCard(person, type)).join("") + '</div>'
-      : '<div class="empty"><h2>아직 예시 결과가 없어요</h2><p>검색어를 바꾸거나 전체 분야를 선택해보세요.</p></div>';
+      : '<div class="empty"><h2>아직 검색 결과가 없어요</h2><p>검색어를 바꾸거나 전체 분야를 선택해보세요.</p></div>';
     if (isPortfolio) {
-      view.querySelector("#portfolio-count").textContent = "예시 작업 " + matches.length + "개";
+      view.querySelector("#portfolio-count").textContent = "작업 " + matches.length + "개";
       view.querySelectorAll("[data-field]").forEach(button => button.setAttribute("aria-pressed",String(button.dataset.field === select.value)));
     }
   }
@@ -438,7 +438,7 @@ function creativeDetail(type, id) {
     const outputs = person.scope.split(" · ");
     view.innerHTML = '<article class="case-study"><header class="case-heading">' +
       '<a class="back" href="#portfolio">← 포트폴리오</a><div class="case-title-row"><div><p class="eyebrow">' +
-      categoryName(person.category) + '</p><h1 tabindex="-1">' + person.title + '</h1><span class="tag">예시 프로젝트</span></div>' +
+      categoryName(person.category) + '</p><h1 tabindex="-1">' + person.title + '</h1></div>' +
       '<div class="case-designer"><p class="portfolio-author"><span class="portfolio-avatar avatar-' + person.art + '" aria-hidden="true">' +
       '<span class="avatar-letter">' + person.name.slice(0,1) + '</span><span class="avatar-smile"></span></span>' +
       person.name + '</p>' + action("#designer/" + id,"프로필 보기","outline") + '</div></div></header>' +
@@ -455,7 +455,7 @@ function creativeDetail(type, id) {
       '<div class="case-detail-art">' + art(person) + '</div><div class="case-outputs">' +
       outputs.map(output => '<div><h3>' + output + '</h3><p>' + categoryName(person.category) + '</p></div>').join("") + '</div></section>' +
       '<section id="case-colors"><p class="eyebrow">COLOR PALETTE</p><h2>작업 이미지의 색상 구성</h2>' +
-      '<p>예시 이미지에서 살펴볼 수 있는 주요 색상이에요.</p><div class="case-colors">' +
+      '<p>작업 이미지에서 살펴볼 수 있는 주요 색상이에요.</p><div class="case-colors">' +
       palettes[person.art].map(([label,hex]) => '<div><span style="background:' + hex + '"></span><strong>' + label + '</strong><small>' + hex + '</small></div>').join("") +
       '</div></section></div></div><section class="project-banner case-contact"><div><h2>이런 디자인이 필요하다면?</h2>' +
       '<p>디자이너와 필요한 작업에 관해 이야기해보세요.</p></div><div class="actions">' +
@@ -473,12 +473,12 @@ function creativeDetail(type, id) {
     service:["DESIGN SERVICE",person.service,person.name + " · " + categoryName(person.category),"services","서비스 찾기"]
   };
   view.innerHTML = heading(...settings[type]) + '<div class="detail-layout"><div>' + art(person) +
-    '<p class="notice">이 프로필과 작업 이미지는 화면 검토용 예시예요.</p></div><div class="stack">' +
+    '</div><div class="stack">' +
     '<section class="panel"><h2>' + (type === "designer" ? "대표 프로젝트" : "작업 소개") + '</h2><p>' +
     person.intro + '</p><dl class="summary"><div><dt>작업</dt><dd>' + person.title + '</dd></div><div><dt>작업 범위</dt><dd>' + person.scope +
     '</dd></div></dl>' + (type === "designer" ? '<div class="actions">' + action("#work/" + id,"작업사례 보기","outline") + '</div>' : '') + '</section>' +
     '<section class="panel"><h2>' + (type === "service" ? "문의와 견적" : "제공 서비스") + '</h2><p>' + person.service +
-    '</p><dl class="summary"><div><dt>예시 가격</dt><dd>' + person.price + '</dd></div><div><dt>예상 기간</dt><dd>' + person.duration +
+    '</p><dl class="summary"><div><dt>가격</dt><dd>' + person.price + '</dd></div><div><dt>예상 기간</dt><dd>' + person.duration +
     '</dd></div></dl><div class="actions">' +
     action("#chat/" + id,"문의하기") +
     (type === "service" ? action("#quote/" + id,"견적 보기","outline") :
@@ -492,17 +492,17 @@ function recommend() {
     return;
   }
   const signals = [
-    {person:creatives[0], words:/카페|로고|브랜딩|메뉴|간판|패키지/, reason:"브랜드와 매장에 필요한 여러 결과물을 함께 다룬 예시예요."},
-    {person:creatives[1], words:/포스터|인쇄|행사|마켓|편집|sns/i, reason:"행사 정보와 메시지를 인쇄물과 그래픽으로 표현한 예시예요."},
-    {person:creatives[2], words:/쇼핑몰|웹|상세페이지|모바일|ui|ux/i, reason:"상품 탐색과 구매 흐름을 모바일 화면에 담은 예시예요."}
+    {person:creatives[0], words:/카페|로고|브랜딩|메뉴|간판|패키지/, reason:"브랜드와 매장에 필요한 여러 결과물을 함께 다루는 작업이에요."},
+    {person:creatives[1], words:/포스터|인쇄|행사|마켓|편집|sns/i, reason:"행사 정보와 메시지를 인쇄물과 그래픽으로 표현한 작업이에요."},
+    {person:creatives[2], words:/쇼핑몰|웹|상세페이지|모바일|ui|ux/i, reason:"상품 탐색과 구매 흐름을 모바일 화면에 담은 작업이에요."}
   ];
   const matching = signals.filter(item => item.words.test(matchBrief));
   view.innerHTML = heading("AI MATCH","이렇게 이해했어요","입력한 내용을 확인하고 추천 결과 화면을 살펴보세요.") +
-    '<p class="notice">AI 연동 전 미리보기예요. 입력에 포함된 단어에 따라 예시 작업을 보여줘요.</p>' +
+    '<p class="notice">AI 연동 전 미리보기예요. 입력에 포함된 단어에 따라 작업을 보여줘요.</p>' +
     '<section class="panel"><h2>요청 내용</h2><p class="project-description">' + escapeHtml(matchBrief) +
-    '</p><div class="actions">' + action("#home","다시 입력","outline") + '</div></section><section class="panel"><h2>추천 디자이너 예시</h2>' +
+    '</p><div class="actions">' + action("#home","다시 입력","outline") + '</div></section><section class="panel"><h2>추천 디자이너</h2>' +
     (matching.length ? '<div class="card-grid">' + matching.map(item => creativeCard({...item.person, intro:item.reason}, "designers")).join("") + '</div>' :
-      '<p>이 요청에 해당하는 예시가 없어요. 분야별 서비스를 둘러보거나 프로젝트를 의뢰할 수 있어요.</p><div class="actions">' +
+      '<p>이 요청에 해당하는 작업이 없어요. 분야별 서비스를 둘러보거나 프로젝트를 의뢰할 수 있어요.</p><div class="actions">' +
       action("#services","서비스 찾기","outline") + action("#request","프로젝트 의뢰") + '</div>') + '</section>';
 }
 
@@ -583,10 +583,10 @@ function projectList(own) {
     results.innerHTML = matches.length ? matches.map(project =>
       '<article class="panel project-row"><div><span class="tag">' + (project.selected !== undefined ? "디자이너 선정" : "모집 중") +
       ' · ' + categoryName(project.category) + '</span><h2>' + escapeHtml(project.title) + '</h2><p>' +
-      projectBudget(project) + (project.date ? ' · 희망 납품일 ' + escapeHtml(project.date) : ' · 예시 의뢰') +
+      projectBudget(project) + (project.date ? ' · 희망 납품일 ' + escapeHtml(project.date) : '') +
       '</p></div>' + action("#project/" + escapeHtml(project.id),"상세 보기","outline") + '</article>').join("") :
       '<section class="empty"><h2>' + (projects.length ? '조건에 맞는 프로젝트가 없어요' : '등록한 프로젝트가 없어요') +
-      '</h2><p>' + (projects.length ? '검색어나 분야를 바꿔보세요.' : '프로젝트 의뢰 양식에서 예시 의뢰를 만들어보세요.') + '</p></section>';
+      '</h2><p>' + (projects.length ? '검색어나 분야를 바꿔보세요.' : '프로젝트 의뢰 양식에서 의뢰를 만들어보세요.') + '</p></section>';
   }
   search.addEventListener("input", filter);
   category.addEventListener("change", filter);
@@ -599,19 +599,19 @@ function projectDetail(id) {
   const isDraft = id.startsWith("draft-");
   const proposals = project.proposals ?? [];
   const decided = project.selected !== undefined;
-  view.innerHTML = heading("PROJECT DETAIL",project.title,categoryName(project.category) + (isDraft ? " · 내 의뢰" : " · 예시 의뢰"),"projects","프로젝트 찾기") +
+  view.innerHTML = heading("PROJECT DETAIL",project.title,categoryName(project.category) + (isDraft ? " · 내 의뢰" : ""),"projects","프로젝트 찾기") +
     '<div class="detail-layout"><section class="panel"><h2>의뢰 내용</h2><p class="project-description">' + escapeHtml(project.description) +
     '</p><dl class="summary"><div><dt>예산</dt><dd>' + projectBudget(project) + '</dd></div><div><dt>희망 납품일</dt><dd>' +
     escapeHtml(project.date || "협의") + '</dd></div></dl></section><div class="stack"><section class="panel"><h2>받은 제안</h2>' +
-    (proposals.length ? proposals.map((proposal,index) => '<div class="panel"><h3>예시 제안 ' + (index+1) + '</h3><p>' +
+    (proposals.length ? proposals.map((proposal,index) => '<div class="panel"><h3>제안 ' + (index+1) + '</h3><p>' +
       number.format(proposal.amount) + '원 · ' + escapeHtml(proposal.period) + '</p><p class="project-description">' + escapeHtml(proposal.message) + '</p>' +
       (!decided ? '<div class="actions"><button class="button outline" type="button" data-select-proposal="' + index + '">이 제안 선택</button></div>' :
         project.selected === index ? '<span class="tag">선택한 제안</span>' : '') + '</div>').join("") : '<p>아직 받은 제안이 없어요.</p>') +
-    '</section>' + (isDraft && !decided ? '<form class="panel form-fields" id="proposal-form"><h2>예시 제안 추가</h2><p>디자이너 화면을 가정해 제안을 작성해볼 수 있어요.</p>' +
+    '</section>' + (isDraft && !decided ? '<form class="panel form-fields" id="proposal-form"><h2>제안 추가</h2><p>디자이너 화면을 가정해 제안을 작성해볼 수 있어요.</p>' +
       '<label class="field">제안 금액 (원)<input name="amount" type="number" min="1" max="999999999" required></label>' +
       '<label class="field">예상 기간<input name="period" maxlength="25" required placeholder="예) 2주"></label>' +
       '<label class="field">제안 내용<textarea name="message" rows="3" maxlength="500" required></textarea></label>' +
-      '<button class="button primary" type="submit">예시 제안 저장</button></form>' : '') + '</div></div>';
+      '<button class="button primary" type="submit">제안 저장</button></form>' : '') + '</div></div>';
   const form = view.querySelector("#proposal-form");
   form?.addEventListener("submit", event => {
     event.preventDefault();
@@ -619,7 +619,7 @@ function projectDetail(id) {
     saveDrafts();
     projectDetail(id);
     view.querySelector("h1").focus({preventScroll:true});
-    announce("예시 제안을 저장했어요.");
+    announce("제안을 저장했어요.");
   });
   view.querySelectorAll("[data-select-proposal]").forEach(button => button.addEventListener("click", () => {
     project.selected = Number(button.dataset.selectProposal);
@@ -665,16 +665,16 @@ function tradePage(type, id) {
   const tabs = Object.entries(titles).map(([route, title]) =>
     '<a href="#' + route + '/' + key + '"' + (route === type ? ' aria-current="page"' : '') + '>' + title + '</a>').join("");
   view.innerHTML = heading("", titles[type], person.name + " · " + person.service, "designer/" + key, "디자이너 프로필") +
-    '<p class="notice">검토용 예시 화면입니다. 메시지와 주문은 새로고침 전까지 유지돼요.</p>' +
+    '<p class="notice">검토용 화면입니다. 메시지와 주문은 새로고침 전까지 유지돼요.</p>' +
     '<nav class="trade-tabs" aria-label="거래 화면">' + tabs + '</nav><div class="detail-layout">' +
     '<section class="panel trade-content"></section><aside class="panel"><h2>디자이너</h2><p>' + person.name +
     '</p><p>' + categoryName(person.category) + '</p><div class="actions">' + action("#work/" + key, "작업사례 보기", "outline") + '</div></aside></div>';
   const panel = view.querySelector(".trade-content");
-  const summary = '<dl class="summary"><div><dt>작업 범위</dt><dd>' + person.scope + '</dd></div><div><dt>예시 금액</dt><dd>' +
+  const summary = '<dl class="summary"><div><dt>작업 범위</dt><dd>' + person.scope + '</dd></div><div><dt>금액</dt><dd>' +
     person.price + '</dd></div><div><dt>예상 기간</dt><dd>' + person.duration + '</dd></div></dl>';
   if (type === "quote") {
     panel.innerHTML = '<h2>작업 조건</h2>' + summary + '<div class="actions">' +
-      '<button class="button primary" type="button" id="quote-accept">' + (demoOrders.has(key) ? "주문 보기" : "예시 견적 수락") + '</button>' +
+      '<button class="button primary" type="button" id="quote-accept">' + (demoOrders.has(key) ? "주문 보기" : "견적 수락") + '</button>' +
       action("#chat/" + key, "채팅으로 문의", "outline") +
       action("#inquiry/" + key + "/quote", "맞춤 견적 요청", "outline") + '</div>';
     panel.querySelector("#quote-accept").addEventListener("click", () => {
@@ -683,7 +683,7 @@ function tradePage(type, id) {
     });
     return;
   }
-  panel.innerHTML = '<h2>' + (demoOrders.has(key) ? "작업 대기" : "예시 주문") + '</h2>' +
+  panel.innerHTML = '<h2>' + (demoOrders.has(key) ? "작업 대기" : "주문") + '</h2>' +
     '<ol class="order-progress" aria-label="주문 진행 단계"><li>견적 수락</li><li aria-current="step">작업 대기</li><li>납품</li><li>구매확정</li></ol>' +
     summary + '<div class="actions">' + action("#chat/" + key, "대화 보기") + action("#quote/" + key, "견적서 보기", "outline") + '</div>';
 }
@@ -799,14 +799,14 @@ function renderHomePortfolio(field = "") {
   const matches = creatives.filter(person => field === "" || [person.category, ...person.extra].includes(Number(field)));
   document.querySelector("#home-portfolio-grid").innerHTML = matches.length
     ? '<div class="card-grid">' + matches.map(person => creativeCard(person,"portfolio")).join("") + '</div>'
-    : '<div class="empty"><h3>이 분야의 예시 작업은 준비 중이에요</h3><p>다른 분야의 작업을 둘러보세요.</p>' + action("#portfolio/" + field,"포트폴리오에서 보기","outline") + '</div>';
+    : '<div class="empty"><h3>이 분야의 작업은 준비 중이에요</h3><p>다른 분야의 작업을 둘러보세요.</p>' + action("#portfolio/" + field,"포트폴리오에서 보기","outline") + '</div>';
   document.querySelectorAll("[data-home-field]").forEach(button => button.setAttribute("aria-pressed",String(button.dataset.homeField === field)));
 }
 function renderHomeProjects() {
   const projects = [...draftProjects.filter(project => project.selected === undefined), ...exampleProjects].slice(0,3);
   document.querySelector("#home-project-grid").innerHTML = projects.map(project =>
     '<article class="home-project-card"><a class="project-card-visual" href="#project/' + escapeHtml(project.id) + '" aria-label="' + escapeHtml(project.title) + ' 상세 보기">' + homeIllustration(project.category === 0 ? "shop" : project.category === 5 ? "product" : "business") + '</a><div class="home-project-meta"><span class="tag">' + categoryName(project.category) +
-    '</span><span>' + (project.id.startsWith("draft-") ? "내 의뢰 · 모집 중" : "예시 의뢰") + '</span></div><h3><a href="#project/' + escapeHtml(project.id) + '">' +
+    '</span><span>' + (project.id.startsWith("draft-") ? "내 의뢰 · 모집 중" : "의뢰") + '</span></div><h3><a href="#project/' + escapeHtml(project.id) + '">' +
     escapeHtml(project.title) + '</a></h3><p>' + escapeHtml(project.description) + '</p><div class="home-project-bottom"><strong>' + projectBudget(project) +
     '</strong><span>' + (project.date ? '희망 납품일 ' + escapeHtml(project.date) : '일정 협의') + '</span></div><a class="text-link" href="#project/' + escapeHtml(project.id) + '">의뢰 상세 보기 <svg class="link-arrow" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a></article>').join("");
 }
