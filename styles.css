@@ -1879,6 +1879,31 @@ h1, h2, h3 { font-weight:700; text-wrap:pretty; }
   #home-view .screen-content-designers { row-gap:28px; }
   #home-view .screen-content-designers .designer-picks { margin-top:0; }
 }
+/* White pill controls keep questions distinct from the mint FAQ background. */
+#home-view .faq-list { display:grid; gap:12px; border:0; }
+#home-view .faq details { border:0; }
+#home-view .faq summary {
+  min-height:58px;
+  padding:16px 24px;
+  border:1px solid transparent;
+  border-radius:999px;
+  background:#fff;
+  line-height:1.5;
+  transition:border-color .16s,box-shadow .16s;
+}
+#home-view .faq summary:hover { border-color:#a6ddcc; box-shadow:0 3px 12px #236b5510; }
+#home-view .faq summary:focus-visible { outline:2px solid #27b597; outline-offset:3px; }
+#home-view .faq details[open] summary { border-color:#bce4d6; }
+#home-view .faq details > p { margin:10px 0 0; padding:16px 24px; border-radius:18px; background:#ffffffb3; font-size:14px; line-height:1.8; }
+@media (min-width:1200px) and (min-height:700px) and (max-height:800px) {
+  #home-view .faq-list { gap:10px; }
+  #home-view .home-faq-screen summary { min-height:50px; padding:12px 22px; font-size:13px; }
+}
+@media (max-width:510px) {
+  #home-view .faq summary { padding:16px 20px; }
+  #home-view .faq details > p { padding:16px 20px; }
+}
+@media (prefers-reduced-motion:reduce) { #home-view .faq summary { transition:none; } }
 @media print {
   html.home-paging { scroll-snap-type:none; }
   #home-view .home-panel[data-scroll-panel] { min-height:0; }
