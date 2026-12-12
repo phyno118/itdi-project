@@ -3,43 +3,43 @@
 
 // Original rounded line icons for ITDI. Shared 48-unit canvas and 2.6-unit stroke.
 const categoryIcons = [
-  // Logo and branding: fountain pen nib.
-  '<path d="M22 9q2-3 4 0l11 14q2 2 0 4L26 39q-2 2-4 0L11 27q-2-2 0-4Z" fill="#E7F4EE"/><circle cx="24" cy="24" r="4" fill="#fff"/><path d="M24 28v11"/>',
+  // Branding: a transform frame and a mint registration cross.
+  '<path d="M12 12h24v24H12Z" stroke-dasharray="3 3"/><path d="M24 18v12m-6-6h12" stroke="#27B597" stroke-width="2.5"/><path d="M8 8h8v8H8zm24 0h8v8h-8zM8 32h8v8H8zm24 0h8v8h-8z" fill="#fff"/>',
   // Editorial: open book.
-  '<path d="M24 12Q16 7 9 9q-2 0-2 3v23q0 2 2 2 8-2 15 3 7-5 15-3 2 0 2-2V12q0-3-2-3-7-2-15 3Z"/><path d="M24 12v28M12 17h6m-6 7h6m-6 7h6"/><rect x="30" y="16" width="6" height="9" rx="2" fill="#E7F4EE"/><path d="M30 31h6"/>',
+  '<path d="M13 15V6h22v9" stroke="#27B597"/><rect x="6" y="16" width="36" height="19" rx="5" fill="#E7F4EE"/><path d="M10 21h28" stroke="#fff"/><path d="M14 29h20v13H14Z" fill="#fff"/><path d="M19 33h10m-10 4h10M34 24h.01"/>',
   // E-commerce: shopping bag.
-  '<path d="M13 18h22q2 0 2 2l3 16a5 5 0 0 1-5 6H13a5 5 0 0 1-5-6l3-16q0-2 2-2Z"/><path d="M17 18v-5a7 7 0 0 1 14 0v5"/><path d="m18 30 4 4 8-8"/>',
+  '<rect x="7" y="6" width="34" height="36" rx="3" fill="#fff"/><path d="M8 13h32"/><path d="M10 7h28v5H10Z" fill="#E7F4EE" stroke="none"/><path d="M12 9h.01m4 0h.01"/><path d="M12 18h11m-11 4h11m-11 5h11m-11 5h23m-23 5h23"/><rect x="27" y="18" width="9" height="10" rx="1"/><path d="m28 26 3-4 4 3"/>',
   // Web and UI: rounded browser.
-  '<rect x="6" y="9" width="36" height="29" rx="7"/><path d="M7 18h34"/><path d="M13 13.5h.01m5 0h.01" stroke-width="3"/><rect x="12" y="24" width="10" height="8" rx="2" fill="#E7F4EE"/><path d="M28 25h7m-7 6h5"/>',
+  '<rect x="5" y="6" width="34" height="31" rx="3" fill="#fff"/><path d="M6 13h32M10 9h.01m4 0h.01m4 0h.01"/><path d="M6 7h32v5H6Z" fill="#E7F4EE" stroke="none"/><rect x="10" y="17" width="11" height="11" rx="1"/><path d="m10 26 5-5 6 5m5-8h9m-9 5h7m-23 9h17"/><path d="m33 32 10 5-5 2-1 5-5-10Z" fill="#E7F4EE"/>',
   // Advertising: megaphone.
-  '<path d="m18 28 3 9q1 2 3 2h2q2 0 1-2l-3-9"/><path d="M14 18h7L33 11q3-2 3 1v21q0 3-3 1l-12-7h-7Z" fill="#E7F4EE"/><rect x="7" y="18" width="7" height="9" rx="3" fill="#fff"/><path d="M41 13l2-2m-2 12h3m-3 10 2 2"/>',
+  '<rect x="10" y="5" width="24" height="38" rx="4" fill="#fff"/><path d="M19 9h7m-7 30h7"/><path d="M27 14h11q5 0 5 5v6q0 5-5 5h-5l-5 4v-4h-1q-5 0-5-5v-6q0-5 5-5Z" fill="#E7F4EE" stroke="none"/><path d="M28 19q3-3 5 0 2-3 5 0 2 4-5 8-7-4-5-8Z"/>',
   // Packaging: three faces of a box.
   '<path d="M22 8q2-1 4 0l12 6q2 1 2 3v15q0 2-2 3l-12 7q-2 1-4 0l-12-7q-2-1-2-3V17q0-2 2-3Z"/><path d="m9 16 15 8 15-8M24 24v18m-8-31 16 9v9"/>',
   // Illustration: soft character face.
   '<path d="M12 17Q7 4 13 5q6 0 7 10m8 0q1-10 7-10 6-1 1 12" fill="#E7F4EE"/><rect x="8" y="14" width="32" height="27" rx="13" fill="#fff"/><path d="M18 25h.01m12 0h.01" stroke-width="4"/><path d="M18 32q6 7 12 0"/>',
   // 3D: a sphere with curved meridians.
-  '<circle cx="24" cy="24" r="17"/><ellipse cx="24" cy="24" rx="8" ry="17" fill="#E7F4EE"/><path d="M8 20q16 9 32 0M8 28q16 9 32 0"/>',
+  '<path d="m24 4 10 6v12l-10 6-10-6V10Z" fill="#E7F4EE"/><path d="m14 10 10 6 10-6M24 16v12"/><path d="m12 22 10 6v12l-10 6-10-6V28Z" fill="#fff"/><path d="m2 28 10 6 10-6M12 34v12"/><path d="m36 22 10 6v12l-10 6-10-6V28Z" fill="#E7F4EE"/><path d="m26 28 10 6 10-6M36 34v12"/>',
   // Industrial: product silhouette and dial.
-  '<rect x="13" y="6" width="22" height="36" rx="10"/><rect x="18" y="12" width="12" height="9" rx="3" fill="#E7F4EE"/><circle cx="24" cy="31" r="5"/><path d="M24 28v3l2 1"/>',
+  '<path d="M24 4v6m-6 9L8 41m22-22 10 22M16 30q8 6 16 0M12 23l-4 3m28-3 4 3"/><circle cx="24" cy="15" r="5" fill="#E7F4EE"/><path d="M8 44h32" stroke="#27B597" stroke-dasharray="3 3"/>',
   // Interiors: house.
-  '<path d="m10 20 10-11q4-4 8 0l10 11q2 2 2 4v12q0 5-5 5H13q-5 0-5-5V24q0-2 2-4Z"/><path d="M20 41V29a4 4 0 0 1 8 0v12" fill="#E7F4EE"/>',
+  '<path d="m10 21 14-13 14 13v18H10Z" fill="#E7F4EE"/><path d="m7 22 17-16 17 16M20 39V28h8v11"/><path d="M4 12v28m-2-25 2-3 2 3M2 37l2 3 2-3m5 6h27m-24-2-3 2 3 2m21-4 3 2-3 2"/>',
   // Signage: rounded sign and stand.
-  '<rect x="6" y="9" width="36" height="24" rx="7"/><path d="M14 17h20m-20 8h12M24 34v8m-9 0h18"/>',
+  '<path d="M5 9h36M11 9v7m26-7v7"/><rect x="10" y="16" width="28" height="26" rx="3" fill="#E7F4EE"/><path d="M4 5h40v5H4Z" fill="#fff"/><path d="M18 24h12v5q0 7-6 7t-6-7Z" fill="#fff"/><path d="M30 25q8-1 5 5-1 3-5 2M16 38h17"/>',
   // Fashion: shirt.
-  '<path d="M18 10q6 6 12 0 1-1 3 0l7 5q2 1 1 3l-4 6q-1 2-3 1v13q0 3-3 3H17q-3 0-3-3V25q-2 1-3-1l-4-6q-1-2 1-3l7-5q2-1 3 0Z"/><path d="M25 25h5v4q0 3-2.5 3T25 29Z" fill="#E7F4EE"/>',
+  '<path d="M16 7h16l9 8v27H7V15Z" fill="#fff"/><path d="m16 7 8 9 8-9M16 7l-3 9 7 4 4-4 4 4 7-4-3-9" fill="#E7F4EE"/><path d="M24 16v26m-13-24v24m26-24v24M28 24h6v6h-6Z"/>',
   // Motion: clapperboard.
-  '<rect x="7" y="9" width="34" height="31" rx="7"/><path d="M8 19h32M15 10l5 8m6-8 5 8"/><path d="M20 27q0-2 2-1l7 3q2 1 0 2l-7 3q-2 1-2-1Z" fill="#E7F4EE"/>',
+  '<rect x="5" y="9" width="38" height="30" rx="2" fill="#fff"/><path d="M6 10h36v5H6Z" fill="#E7F4EE" stroke="none"/><path d="M5 15h38M12 33h6m4 0h14"/><path d="m20 20 10 5-10 5Z" fill="#E7F4EE"/>',
   // Presentations: chart on a slide.
   '<rect x="7" y="8" width="34" height="25" rx="5"/><path d="M24 34v7m-8 0 8-7 8 7"/><path d="M15 26v-6m9 6V15m9 11V12"/>',
   // Specialist: brush.
-  '<path d="m19 25 15-16a4 4 0 0 1 6 6L24 30Z" fill="#E7F4EE"/><path d="m28 16 6 6"/><path d="M20 25q-8-2-10 7-.6 4-2 6-1 2 1 2 12 2 15-8 1-4-4-7Z" fill="#fff"/>',
+  '<path d="M8 13q16-14 32 0M8 13v17m32-17v17M8 9h32" stroke-dasharray="2 3"/><path d="m24 16 8 13-8 14-8-14Z" fill="#fff"/><circle cx="24" cy="29" r="2" fill="#E7F4EE"/><path d="M24 31v12"/><path d="M5 8h6v6H5zm32 0h6v6h-6zM5 27h6v6H5zm32 0h6v6h-6zM21 6h6v6h-6Z" fill="#E7F4EE"/>',
   // All categories.
   '<rect x="8" y="8" width="12" height="12" rx="4"/><rect x="28" y="8" width="12" height="12" rx="4" fill="#E7F4EE"/><rect x="8" y="28" width="12" height="12" rx="4" fill="#E7F4EE"/><rect x="28" y="28" width="12" height="12" rx="4"/>'
 ];
 
 function categoryIllustration(index) {
   return '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
-    '<g fill="none" stroke="#BBB0EA" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' + categoryIcons[index].replaceAll('#E7F4EE', '#F1EEFA') + '</g></svg>';
+    '<g fill="none" stroke="#233b38" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + categoryIcons[index].replaceAll('#E7F4EE', '#27B597') + '</g></svg>';
 }
 
 /* ===== account-ui.js ===== */
@@ -168,15 +168,27 @@ function homeIllustration(name) {
   if (name === "connect") return '<span class="itdi-brand-symbol"><img src="assets/itdi-wordmark.png" alt="" width="1862" height="602"></span>';
   return '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="170" viewBox="0 0 240 170" aria-hidden="true" focusable="false"><g stroke="#29463d" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none">'+homeArtwork[name]+'</g></svg>';
 }
-document.querySelectorAll("[data-home-art]").forEach(element=>{element.innerHTML=homeIllustration(element.dataset.homeArt);});
+// Rounded dimensional illustrations, drawn as vectors to stay crisp at every size.
+function entryIllustration(name) {
+  const id = 'entry-' + name;
+  const defs = '<defs><linearGradient id="'+id+'-white" x2=".3" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dce8ef"/></linearGradient><linearGradient id="'+id+'-purple" x2=".5" y2="1"><stop stop-color="#b7b1ec"/><stop offset="1" stop-color="#727fb5"/></linearGradient><linearGradient id="'+id+'-mint" x2=".6" y2="1"><stop stop-color="#a8e9d8"/><stop offset="1" stop-color="#48bda3"/></linearGradient><filter id="'+id+'-shadow" x="-40%" y="-40%" width="180%" height="200%"><feDropShadow dx="1" dy="4" stdDeviation="2" flood-color="#314c64" flood-opacity=".18"/></filter></defs>';
+  const white='url(#'+id+'-white)', purple='url(#'+id+'-purple)', mint='url(#'+id+'-mint)';
+  let drawing;
+  if (name==='gallery') drawing='<rect x="27" y="18" width="88" height="61" rx="8" fill="'+white+'"/><rect x="33" y="25" width="76" height="45" rx="4" fill="#d5e9ef"/><rect x="37" y="30" width="30" height="32" rx="4" fill="#eef9fb"/><rect x="73" y="30" width="30" height="32" rx="4" fill="#eef9fb"/><circle cx="58" cy="37" r="4" fill="white"/><circle cx="94" cy="37" r="4" fill="white"/><path d="m37 54 10-9 8 7 6-4 6 6v8H37zm36 0 10-9 8 7 6-4 6 6v8H73" fill="'+mint+'"/><path d="m37 58 14-8 16 9v3H37zm36 0 14-8 16 9v3H73" fill="#7f91bb"/><path d="M29 77h85l10 7q2 5-6 6H23q-8-1-6-6Z" fill="'+white+'"/><path d="M59 82h25" stroke="#d0e3eb" stroke-width="3" stroke-linecap="round"/><circle cx="108" cy="69" r="15" fill="'+purple+'" stroke="#fff" stroke-width="3"/><circle cx="106" cy="67" r="6" fill="none" stroke="white" stroke-width="3"/><path d="m111 72 7 7" stroke="white" stroke-width="4" stroke-linecap="round"/>';
+  else if (name==='brief') drawing='<rect x="40" y="22" width="63" height="71" rx="10" fill="'+white+'"/><path d="M60 22q0-12 11-12t11 12" fill="'+purple+'"/><rect x="51" y="19" width="42" height="17" rx="6" fill="'+purple+'"/><circle cx="71" cy="20" r="3" fill="#c9c8ed"/><rect x="51" y="44" width="39" height="7" rx="3.5" fill="#bcb5ea"/><rect x="51" y="57" width="31" height="7" rx="3.5" fill="#bcb5ea"/><path d="m81 81 24-29 10 8-25 29-13 4Z" fill="'+purple+'"/><path d="m105 52 4-5q3-3 6 0l5 4q3 3 0 6l-5 5Z" fill="'+mint+'"/><path d="m81 81 9 8-13 4Z" fill="white"/><path d="m78 90 4 2-5 1Z" fill="#50618b"/>';
+  else drawing='<rect x="37" y="16" width="64" height="29" rx="7" fill="#4c6397"/><rect x="32" y="12" width="64" height="29" rx="7" fill="'+purple+'"/><path d="m54 40 8 9 3-9" fill="#7586bc"/><path d="M43 23h39M43 30h25" stroke="#edf2ff" stroke-width="3" stroke-linecap="round"/><circle cx="48" cy="63" r="11" fill="'+white+'"/><path d="M29 91q0-18 19-18t19 18q0 5-6 5H35q-6 0-6-5" fill="'+white+'"/><circle cx="96" cy="63" r="11" fill="'+white+'"/><path d="M77 91q0-18 19-18t19 18q0 5-6 5H83q-6 0-6-5" fill="'+white+'"/>';
+  return '<svg viewBox="0 0 144 108" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+defs+'<g filter="url(#'+id+'-shadow)">'+drawing+'</g></svg>';
+}
+
+document.querySelectorAll("[data-home-art]").forEach(element=>{element.innerHTML=element.closest('.home-entry') ? entryIllustration(element.dataset.homeArt) : homeIllustration(element.dataset.homeArt);});
 
 function renderDesignerSpotlight(index,focusTab=false) {
   const person=creatives[index];
   const target=document.querySelector("#featured-grid");
-  let side = 0;
-  target.innerHTML='<div class="designer-picks" aria-label="디자이너 선택">'+creatives.map((item,i)=>'<button type="button" style="grid-column:'+(index===i?2:(side++===0?1:3))+';grid-row:1" data-designer-pick="'+i+'" aria-pressed="'+(index===i)+'"><span class="designer-pick-avatar pick-'+item.art+'" aria-hidden="true">'+art(item)+'</span><span>'+item.name+'</span></button>').join("")+'</div><article class="designer-spotlight" aria-live="polite"><div class="spotlight-copy"><span class="spotlight-label">'+categoryName(person.category)+' · '+person.role+'</span><h3>'+person.name+'</h3><p>'+person.intro+'</p><dl><div><dt>대표 작업</dt><dd>'+person.title+'</dd></div><div><dt>작업 범위</dt><dd>'+person.scope+'</dd></div></dl><p class="spotlight-demo">화면 검토용 예시 디자이너</p><div class="actions">'+spotlightAction("#designer/"+person.id,"프로필 보기")+spotlightAction("#work/"+person.id,"작업사례 보기","outline")+'</div></div></article>';
+  const picks=[-2,-1,0,1,2].map(offset=>({offset,i:(index+offset+creatives.length)%creatives.length}));
+  target.innerHTML='<div class="designer-picks" aria-label="디자이너 선택">'+picks.map(({offset,i})=>{const item=creatives[i];return '<button type="button" data-designer-pick="'+i+'" data-pick-offset="'+offset+'" aria-label="'+item.name+' 선택" aria-pressed="'+(offset===0)+'"><span class="designer-pick-avatar pick-'+item.art+'" aria-hidden="true">'+art(item)+'</span><span>'+item.name+'</span></button>';}).join("")+'</div><article class="designer-spotlight" aria-live="polite"><div class="spotlight-copy"><span class="spotlight-label">'+categoryName(person.category)+' · '+person.role+'</span><h3>'+person.name+'</h3><p>'+person.intro+'</p><dl><div><dt>대표 작업</dt><dd>'+person.title+'</dd></div><div><dt>작업 범위</dt><dd>'+person.scope+'</dd></div></dl><p class="spotlight-demo">화면 검토용 예시 디자이너</p><div class="actions">'+spotlightAction("#designer/"+person.id,"프로필 보기")+spotlightAction("#work/"+person.id,"작업사례 보기","outline")+'</div></div></article>';
   target.querySelectorAll("[data-designer-pick]").forEach(button=>button.addEventListener("click",()=>renderDesignerSpotlight(Number(button.dataset.designerPick),true)));
-  if(focusTab)target.querySelector('[data-designer-pick="'+index+'"]').focus({preventScroll:true});
+  if(focusTab)target.querySelector('[data-pick-offset="0"]').focus({preventScroll:true});
 }
 
 function spotlightAction(href, label, style = "primary") {
@@ -762,9 +774,11 @@ function route(initial = false) {
   updateAiReturn();
 }
 
-document.querySelector("#category-grid").innerHTML = categories.map(([label], index) =>
+// Visual order follows the home reference; category IDs stay stable for every filter and link.
+document.querySelector("#category-grid").innerHTML = [0,1,2,11,4,5,6,7,8,9,10,3,12,13,14].map(index => {
+  const [label] = categories[index]; return (
   '<a class="category" href="#services/' + index + '"><span class="cat-icon">' +
-  categoryIllustration(index) + '</span><span>' + label + '</span></a>').join("") +
+  categoryIllustration(index) + '</span><span>' + label + '</span></a>'); }).join("") +
   '<a class="category category-all" href="#services"><span class="cat-icon">' + categoryIllustration(15) + '</span><span>전체보기</span></a>';
 renderDesignerSpotlight(0);
 function renderHomePortfolio(field = "") {
