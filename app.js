@@ -725,6 +725,16 @@ function updateAiReturn() {
   aiReturn.hidden = home.hidden || hero.getBoundingClientRect().bottom > header.offsetHeight;
 }
 
+// Fit the eight home panels below the actual sticky header. The last panel
+// reserves room for the shared footer; subpages keep ordinary document scrolling.
+const screenFooter = document.querySelector('.site-footer');
+const screenChromeObserver = new ResizeObserver(() => {
+  document.documentElement.style.setProperty('--screen-header-height', header.getBoundingClientRect().height + 'px');
+  document.documentElement.style.setProperty('--screen-footer-height', screenFooter.getBoundingClientRect().height + 'px');
+});
+screenChromeObserver.observe(header);
+screenChromeObserver.observe(screenFooter);
+
 function route(initial = false) {
   const [name, id, mode] = location.hash.slice(1).split("/");
   if (name === "main") {
@@ -732,6 +742,7 @@ function route(initial = false) {
     return;
   }
   const isHome = name === "" || name === "home";
+  document.documentElement.classList.toggle('home-paging', isHome);
   home.hidden = !isHome;
   view.hidden = isHome;
   if (isHome) {
