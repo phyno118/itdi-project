@@ -1643,8 +1643,9 @@ h1, h2, h3 { font-weight:700; text-wrap:pretty; }
 #home-view .collaboration-panel .steps h3 { font-size:18px; margin:14px 0 10px; }
 #home-view .collaboration-panel .steps p { font-size:13px; }
 #home-view .home-screen-group .faq { padding-block:85px; background:#edfaf4; margin:0; }
-#home-view .faq-heading h2 { font-size:27px; }
-#home-view .faq-heading h2::before { content:"Q&A"; display:grid; place-items:center; width:145px; height:55px; font-size:31px; font-weight:800; color:#fff; background:#27b597; border-radius:999px; margin:0 0 24px -18px; clip-path:polygon(0 0,100% 0,100% 82%,54% 82%,48% 100%,43% 82%,0 82%); padding-bottom:7px; }
+#home-view .faq-heading h2 { position:relative; font-size:27px; }
+#home-view .faq-heading h2::before { content:"Q&A"; display:grid; place-items:center; width:145px; height:55px; font-size:31px; line-height:1; font-weight:800; color:#fff; background:#27b597; border-radius:999px; margin:0 0 24px -18px; clip-path:none; padding:0; }
+#home-view .faq-heading h2::after { content:""; position:absolute; left:45.5px; top:54px; width:0; height:0; border-left:9px solid transparent; border-right:9px solid transparent; border-top:12px solid #27b597; }
 #home-view .faq-list { border-color:#d8eee3; }
 #home-view .faq details { border-color:#d8eee3; }
 #home-view .faq summary { padding-block:22px; font-size:14px; }
