@@ -1921,6 +1921,8 @@ h1, h2, h3 { font-weight:700; text-wrap:pretty; }
 #home-view .designer-carousel-arrow svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
 #home-view .designer-carousel-arrow:hover { background:#e6f8f0; border-color:#27b597; }
 #home-view .designer-carousel-arrow:focus-visible { outline:2px solid #27b597; outline-offset:3px; }
+/* Keep the centered section stationary when one-line and two-line bios swap. */
+#home-view .featured .spotlight-copy > p:not(.spotlight-demo) { min-height:3.4em; }
 @media (max-width:790px) {
   #home-view .designer-carousel { --spotlight-size:clamp(112px,34vw,190px); }
   #home-view .designer-carousel .designer-picks button > span:last-child { font-size:10px; }
