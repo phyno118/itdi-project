@@ -185,13 +185,124 @@ function entryIllustration(name) {
 
 document.querySelectorAll("[data-home-art]").forEach(element=>{element.innerHTML=element.closest('.home-entry') ? entryIllustration(element.dataset.homeArt) : homeIllustration(element.dataset.homeArt);});
 
-function renderDesignerSpotlight(index,focusTab=false) {
+let spotlightIndex = 0;
+let spotlightBusy = false;
+let spotlightQueued = 0;
+let spotlightResizeObserver;
+
+function moveDesignerSpotlight(step, focus = false) {
+  if (!step) return;
+  if (spotlightBusy) { spotlightQueued += step; return; }
+  const index = ((spotlightIndex + step) % creatives.length + creatives.length) % creatives.length;
+  renderDesignerSpotlight(index, focus, step);
+}
+
+function renderDesignerSpotlight(index,focusTab=false,direction=0) {
   const person=creatives[index];
   const target=document.querySelector("#featured-grid");
-  const picks=[-2,-1,0,1,2].map(offset=>({offset,i:(index+offset+creatives.length)%creatives.length}));
-  target.innerHTML='<div class="designer-picks" aria-label="디자이너 선택">'+picks.map(({offset,i})=>{const item=creatives[i];return '<button type="button" data-designer-pick="'+i+'" data-pick-offset="'+offset+'" aria-label="'+item.name+' 선택" aria-pressed="'+(offset===0)+'"><span class="designer-pick-avatar pick-'+item.art+'" aria-hidden="true">'+art(item)+'</span><span>'+item.name+'</span></button>';}).join("")+'</div><article class="designer-spotlight" aria-live="polite"><div class="spotlight-copy"><span class="spotlight-label">'+categoryName(person.category)+' · '+person.role+'</span><h3>'+person.name+'</h3><p>'+person.intro+'</p><dl><div><dt>대표 작업</dt><dd>'+person.title+'</dd></div><div><dt>작업 범위</dt><dd>'+person.scope+'</dd></div></dl><div class="actions">'+spotlightAction("#designer/"+person.id,"프로필 보기")+spotlightAction("#work/"+person.id,"작업사례 보기","outline")+'</div></div></article>';
-  target.querySelectorAll("[data-designer-pick]").forEach(button=>button.addEventListener("click",()=>renderDesignerSpotlight(Number(button.dataset.designerPick),true)));
+  const previous=new Map([...target.querySelectorAll('[data-pick-offset]')].map(button=>[Number(button.dataset.pickOffset),{
+    transform:getComputedStyle(button).transform,
+    scale:getComputedStyle(button.querySelector('.designer-pick-avatar')).transform,
+    opacity:getComputedStyle(button).opacity
+  }]));
+  spotlightResizeObserver?.disconnect();
+  spotlightIndex=index;
+  const picks=[-3,-2,-1,0,1,2,3].map(offset=>({offset,i:((index+offset)%creatives.length+creatives.length)%creatives.length}));
+  const chevron='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>';
+  target.innerHTML='<div class="designer-carousel" role="region" aria-roledescription="캐러셀" aria-label="주목할 디자이너"><div class="designer-picks designer-carousel-viewport" aria-label="디자이너 선택">'+picks.map(({offset,i})=>{const item=creatives[i];return '<button type="button" data-designer-pick="'+i+'" data-pick-offset="'+offset+'" aria-label="'+item.name+' 선택" aria-pressed="'+(offset===0)+'"><span class="designer-pick-avatar pick-'+item.art+'" aria-hidden="true">'+art(item)+'</span><span>'+item.name+'</span></button>';}).join("")+'</div><button type="button" class="designer-carousel-arrow previous" aria-label="이전 디자이너">'+chevron+'</button><button type="button" class="designer-carousel-arrow next" aria-label="다음 디자이너">'+chevron+'</button></div><article class="designer-spotlight" aria-live="polite"><div class="spotlight-copy"><span class="spotlight-label">'+categoryName(person.category)+' · '+person.role+'</span><h3>'+person.name+'</h3><p>'+person.intro+'</p><dl><div><dt>대표 작업</dt><dd>'+person.title+'</dd></div><div><dt>작업 범위</dt><dd>'+person.scope+'</dd></div></dl><div class="actions">'+spotlightAction("#designer/"+person.id,"프로필 보기")+spotlightAction("#work/"+person.id,"작업사례 보기","outline")+'</div></div></article>';
+  const carousel=target.querySelector('.designer-carousel');
+  const viewport=target.querySelector('.designer-carousel-viewport');
+  const buttons=[...viewport.querySelectorAll('[data-pick-offset]')];
+  let stepWidth=1;
+  function layout() {
+    const visible=matchMedia('(max-width:790px)').matches ? 3 : 5;
+    const limit=(visible-1)/2;
+    stepWidth=Math.max(1,(viewport.clientWidth-buttons[0].offsetWidth)/(visible-1));
+    buttons.forEach(button=>{
+      const offset=Number(button.dataset.pickOffset),shown=Math.abs(offset)<=limit;
+      button.style.transform='translate3d('+(offset*stepWidth)+'px,0,0)';
+      button.style.opacity=shown?'1':'0';
+      button.style.pointerEvents=shown?'auto':'none';
+      button.tabIndex=shown?0:-1;
+      button.setAttribute('aria-hidden',String(!shown));
+      button.querySelector('.designer-pick-avatar').style.transform='scale('+(offset===0?1:.64)+')';
+    });
+  }
+  layout();
+  viewport.querySelectorAll('img').forEach(img=>{img.draggable=false;});
+  spotlightResizeObserver=new ResizeObserver(()=>{if(!spotlightBusy)layout();});
+  spotlightResizeObserver.observe(viewport);
+  const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const animations=[];
+  if(direction && !reduced) {
+    spotlightBusy=true;
+    buttons.forEach(button=>{
+      const offset=Number(button.dataset.pickOffset),old=previous.get(offset+direction);
+      const avatar=button.querySelector('.designer-pick-avatar');
+      const options={duration:440,easing:'cubic-bezier(.22,.75,.25,1)'};
+      animations.push(button.animate([
+        {transform:old?.transform || 'translate3d('+((offset+direction)*stepWidth)+'px,0,0)',opacity:old?.opacity || '0'},
+        {transform:button.style.transform,opacity:button.style.opacity}
+      ],options));
+      animations.push(avatar.animate([
+        {transform:old?.scale || 'scale(.64)'},
+        {transform:avatar.style.transform}
+      ],options));
+    });
+  }
   if(focusTab)target.querySelector('[data-pick-offset="0"]').focus({preventScroll:true});
+  function finish() {
+    spotlightBusy=false;
+    layout();
+    if(spotlightQueued) { const step=Math.sign(spotlightQueued);spotlightQueued-=step;moveDesignerSpotlight(step,focusTab); }
+  }
+  if(animations.length)Promise.all(animations.map(animation=>animation.finished.catch(()=>{}))).then(finish);
+  else finish();
+  let gesture=null,suppressClick=false;
+  viewport.addEventListener('pointerdown',event=>{
+    if(event.button!==0 || spotlightBusy)return;
+    gesture={x:event.clientX,y:event.clientY,id:event.pointerId,dragged:false};
+  });
+  viewport.addEventListener('pointermove',event=>{
+    if(!gesture || gesture.id!==event.pointerId)return;
+    const dx=event.clientX-gesture.x,dy=event.clientY-gesture.y;
+    if(!gesture.dragged && Math.abs(dx)>8 && Math.abs(dx)>Math.abs(dy)*1.2) {
+      gesture.dragged=true;viewport.setPointerCapture(event.pointerId);
+    }
+    if(!gesture.dragged)return;
+    event.preventDefault();
+    const shift=Math.max(-stepWidth,Math.min(stepWidth,dx));
+    buttons.forEach(button=>{
+      const offset=Number(button.dataset.pickOffset);
+      button.style.transform='translate3d('+(offset*stepWidth+shift)+'px,0,0)';
+      button.querySelector('.designer-pick-avatar').style.transform='scale('+(1-.36*Math.min(1,Math.abs(offset+shift/stepWidth)))+')';
+    });
+  });
+  viewport.addEventListener('pointerup',event=>{
+    if(!gesture || gesture.id!==event.pointerId)return;
+    const dx=event.clientX-gesture.x,dragged=gesture.dragged;gesture=null;
+    if(viewport.hasPointerCapture(event.pointerId))viewport.releasePointerCapture(event.pointerId);
+    if(dragged) {
+      suppressClick=true;setTimeout(()=>{suppressClick=false;},0);
+      if(Math.abs(dx)>=35)moveDesignerSpotlight(dx<0?1:-1);
+      else layout();
+    }
+  });
+  viewport.addEventListener('pointercancel',()=>{gesture=null;layout();});
+  viewport.addEventListener('click',event=>{if(suppressClick){event.preventDefault();event.stopImmediatePropagation();}},true);
+  buttons.forEach(button=>button.addEventListener('click',()=>moveDesignerSpotlight(Number(button.dataset.pickOffset),true)));
+  carousel.querySelector('.previous').addEventListener('click',()=>moveDesignerSpotlight(-1,true));
+  carousel.querySelector('.next').addEventListener('click',()=>moveDesignerSpotlight(1,true));
+  carousel.addEventListener('keydown',event=>{
+    if(event.key==='ArrowLeft'||event.key==='ArrowRight') { event.preventDefault();moveDesignerSpotlight(event.key==='ArrowRight'?1:-1,true); }
+  });
+  let wheelTime=0;
+  viewport.addEventListener('wheel',event=>{
+    if(event.ctrlKey || Math.abs(event.deltaX)<Math.max(12,Math.abs(event.deltaY)))return;
+    event.preventDefault();
+    if(Date.now()-wheelTime<450)return;
+    wheelTime=Date.now();moveDesignerSpotlight(event.deltaX>0?1:-1);
+  },{passive:false});
 }
 
 function spotlightAction(href, label, style = "primary") {
