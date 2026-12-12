@@ -1861,6 +1861,15 @@ h1, h2, h3 { font-weight:700; text-wrap:pretty; }
     padding-block:clamp(24px,4svh,48px);
   }
   #home-view .screen-content { display:grid; flex:none; align-content:start; row-gap:24px; }
+  /* Offset half the sticky header to center in the whole browser viewport.
+     Clamp to a 16px clearance when a short screen leaves less room above. */
+  #home-view .screen-content {
+    transform:translateY(clamp(
+      calc(var(--screen-header-height,78px) / -2),
+      calc(50% - (100svh - var(--screen-header-height,78px)) / 2 + 16px),
+      0px
+    ));
+  }
   #home-view .home-portfolio > .screen-content,
   #home-view .home-projects > .screen-content { width:100%; }
   #home-view .screen-content > .section-heading,
@@ -1872,4 +1881,5 @@ h1, h2, h3 { font-weight:700; text-wrap:pretty; }
 @media print {
   html.home-paging { scroll-snap-type:none; }
   #home-view .home-panel[data-scroll-panel] { min-height:0; }
+  #home-view .screen-content { transform:none; }
 }
