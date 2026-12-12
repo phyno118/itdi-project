@@ -1853,6 +1853,22 @@ h1, h2, h3 { font-weight:700; text-wrap:pretty; }
   #home-view .collaboration-section .steps h3 { margin-block:9px 7px; }
   #home-view .collaboration-section .join-column h2 { font-size:26px; margin:18px 0; }
 }
+/* Center the complete content group, with no stacked outer margins. */
+.screen-content { min-width:0; }
+@media (min-width:1200px) and (min-height:700px) {
+  #home-view :is(.home-portfolio,.featured,.home-projects).home-panel {
+    justify-content:center;
+    padding-block:clamp(24px,4svh,48px);
+  }
+  #home-view .screen-content { display:grid; flex:none; align-content:start; row-gap:24px; }
+  #home-view .home-portfolio > .screen-content,
+  #home-view .home-projects > .screen-content { width:100%; }
+  #home-view .screen-content > .section-heading,
+  #home-view .screen-content > .home-work-filters,
+  #home-view .screen-content > .home-project-grid { margin-block:0; }
+  #home-view .screen-content-designers { row-gap:28px; }
+  #home-view .screen-content-designers .designer-picks { margin-top:0; }
+}
 @media print {
   html.home-paging { scroll-snap-type:none; }
   #home-view .home-panel[data-scroll-panel] { min-height:0; }

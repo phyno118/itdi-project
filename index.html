@@ -13,7 +13,7 @@ if (new URLSearchParams(location.search).get("theme") === "blue") {
   document.documentElement.dataset.theme = "blue";
 }
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261212-copy">
+  <link rel="stylesheet" href="styles.css?v=20261212-centering">
   <script defer src="app.js?v=20261212-copy"></script>
 </head>
 <body>
@@ -86,6 +86,7 @@ if (new URLSearchParams(location.search).get("theme") === "blue") {
 
       </div>
       <section class="wrap section home-portfolio home-panel" data-scroll-panel="portfolio" aria-labelledby="home-portfolio-title">
+        <div class="screen-content screen-content-portfolio">
         <div class="section-heading">
           <div><h2 id="home-portfolio-title">지금 주목할 디자인</h2><p>다양한 디자인 작업에서 새로운 영감을 발견해 보세요.</p></div>
           <a class="text-link" href="#portfolio">포트폴리오 전체 보기 <svg class="link-arrow" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a>
@@ -99,10 +100,11 @@ if (new URLSearchParams(location.search).get("theme") === "blue") {
           <button type="button" data-home-field="7" aria-pressed="false">3D</button>
         </div>
         <div id="home-portfolio-grid" aria-live="polite"></div>
+        </div>
       </section>
 
       <section class="featured section home-screen home-panel" data-scroll-panel="designers" aria-labelledby="featured-title">
-        <div class="wrap">
+        <div class="wrap screen-content screen-content-designers">
           <div class="section-heading">
             <div><h2 id="featured-title">주목할 디자이너</h2><p>작업을 먼저 보고, 마음에 드는 디자이너를 만나보세요.</p></div>
             <a class="text-link" href="#designers">디자이너 모두 보기 <svg class="link-arrow" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a>
@@ -112,11 +114,13 @@ if (new URLSearchParams(location.search).get("theme") === "blue") {
       </section>
 
       <section class="wrap section home-projects home-panel" data-scroll-panel="projects" aria-labelledby="home-projects-title">
+        <div class="screen-content screen-content-projects">
         <div class="section-heading">
           <div><h2 id="home-projects-title">새로운 프로젝트를 만나보세요</h2><p>나에게 맞는 디자인 프로젝트를 찾아보세요.</p></div>
           <a class="text-link" href="#projects">프로젝트 전체 보기 <svg class="link-arrow" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a>
         </div>
         <div class="home-project-grid" id="home-project-grid" aria-live="polite"></div>
+        </div>
       </section>
 
       <div class="home-screen home-screen-group home-panel home-situation" data-scroll-panel="situations">
