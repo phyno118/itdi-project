@@ -37,9 +37,12 @@ const categoryIcons = [
   '<rect x="8" y="8" width="12" height="12" rx="4"/><rect x="28" y="8" width="12" height="12" rx="4" fill="#E7F4EE"/><rect x="8" y="28" width="12" height="12" rx="4" fill="#E7F4EE"/><rect x="28" y="28" width="12" height="12" rx="4"/>'
 ];
 
+// Original artwork supplied for the hover state, indexed by the stable category ID.
+const categoryHoverFiles = ['branding','print','detail','web','social','package','character','3d','industrial','interior','signage','fashion','motion','presentation','specialist','all'];
 function categoryIllustration(index) {
   return '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
-    '<g fill="none" stroke="#233b38" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + categoryIcons[index].replaceAll('#E7F4EE', '#27B597') + '</g></svg>';
+    '<g fill="none" stroke="#233b38" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + categoryIcons[index].replaceAll('#E7F4EE', '#27B597') + '</g></svg>' +
+    '<img class="category-hover-image" src="assets/category-hover/' + categoryHoverFiles[index] + '.png" alt="" aria-hidden="true" width="80" height="80" decoding="async">';
 }
 
 /* ===== account-ui.js ===== */

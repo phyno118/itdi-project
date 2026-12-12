@@ -1743,3 +1743,17 @@ h1, h2, h3 { font-weight:700; text-wrap:pretty; }
   #home-view .faq summary { font-size:13px; }
 }
 @media (prefers-reduced-motion:reduce) { #home-view .home-entry { transition:none; } }
+
+/* Supplied category artwork replaces the whole tile on hover or keyboard focus. */
+#home-view .category .cat-icon { position:relative; }
+#home-view .category .cat-icon > svg { transition:opacity .16s ease; }
+#home-view .category .cat-icon > .category-hover-image { position:absolute; inset:-1px; display:block; width:calc(100% + 2px); height:calc(100% + 2px); max-width:none; object-fit:contain; border-radius:inherit; opacity:0; pointer-events:none; transition:opacity .16s ease; }
+#home-view .category:focus-visible .category-hover-image { opacity:1; }
+#home-view .category:focus-visible .cat-icon > svg { opacity:0; }
+@media (hover:hover) and (pointer:fine) {
+  #home-view .category:hover .category-hover-image { opacity:1; }
+  #home-view .category:hover .cat-icon > svg { opacity:0; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #home-view .category .cat-icon > svg, #home-view .category .cat-icon > .category-hover-image { transition:none; }
+}
