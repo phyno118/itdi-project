@@ -1934,6 +1934,7 @@ h1, h2, h3 { font-weight:700; text-wrap:pretty; }
 #home-view .onboarding-section { position:relative; isolation:isolate; padding-block:80px; }
 #home-view .onboarding-section::before { content:""; position:absolute; inset:0 calc((100% - 100vw) / 2); z-index:-1; background:#fff; }
 #home-view .onboarding-heading { text-align:center; margin-bottom:44px; }
+#home-view .onboarding-heading .guide-kicker { margin:0 0 8px; color:#27b597; font-size:13px; line-height:1.5; font-weight:750; letter-spacing:.08em; }
 #home-view .onboarding-heading h2 { font-size:clamp(25px,2.3vw,31px); font-weight:750; line-height:1.4; letter-spacing:-.04em; }
 #home-view .onboarding-heading > p:last-child { color:var(--muted); font-size:14px; line-height:1.8; margin-top:14px; }
 #home-view .onboarding-steps { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:stretch; gap:28px; margin:0; padding:0; }
