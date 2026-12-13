@@ -2166,7 +2166,13 @@ h1, h2, h3 { font-weight:700; text-wrap:pretty; }
   #home-view .home-portfolio .home-design-card .text-link { padding-top:9px; }
 }
 
-/* Label the selected designer’s representative work inside the circular cover. */
-#home-view .featured .representative-work { display:none; position:absolute; left:50%; bottom:20px; transform:translateX(-50%); padding:5px 13px; border-radius:999px; background:#fffffff0; color:#176b59; font-size:12px; font-weight:700; line-height:1.5; white-space:nowrap; pointer-events:none; box-shadow:0 2px 8px #173b3214; }
-#home-view .featured [aria-pressed="true"] .representative-work { display:block; }
-@media (max-width:790px) { #home-view .featured .representative-work { bottom:12px; padding:3px 10px; font-size:10px; } }
+/* Representative work caption belongs below the circular image. */
+#home-view .featured .representative-work { margin:0 0 16px; text-align:center; }
+#home-view .featured .representative-work > span { display:block; color:var(--muted); font-size:13px; font-weight:400; line-height:1.6; }
+#home-view .featured .representative-work > p { margin:8px 0 0; color:var(--ink); font-size:16px; font-weight:500; line-height:1.6; }
+@media (min-width:1200px) and (min-height:700px) {
+  #home-view .featured.home-panel { padding-bottom:calc(35 * var(--designer-unit)); }
+}
+@media (max-height:950px) and (min-height:700px) and (min-width:1200px) {
+  #home-view .featured.home-panel { padding-block:calc(18 * var(--designer-unit)); }
+}
