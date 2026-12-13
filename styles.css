@@ -48,7 +48,7 @@
   color: var(--white);
 }
 [data-theme="mint"] :is(.text-link, .faq details a, .main-nav a[aria-current]) {
-  text-decoration-color: var(--brand-accent);
+  text-decoration-color: currentColor;
 }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -162,16 +162,12 @@ h1, h2, h3 { line-height: 1.28; letter-spacing: -.038em; }
 .situation-row a { color: var(--ink); font-size: 12px; font-weight: 700; text-underline-offset: 3px; }
 .situation-row a:focus-visible {
   color: var(--brand-text);
-  text-decoration: underline 2px var(--guide-accent);
+  text-decoration: underline 2px currentColor;
 }
 @media (hover: hover) {
-  .situation-row:hover .situation-number {
-    background: var(--guide-accent);
-    color: var(--brand-on-primary);
-  }
   .situation-row a:hover {
     color: var(--brand-text);
-    text-decoration: underline 2px var(--guide-accent);
+    text-decoration: none;
   }
 }
 .project-section { padding-block: 0; }
@@ -763,7 +759,7 @@ h1, h2, h3 { line-height: 1.28; letter-spacing: -.038em; }
 .section-heading h2, .project-banner h2 { font-size: clamp(25px, 2.2vw, 30px); letter-spacing: -.035em; }
 .section-heading p { font-size: 16px; margin-top: 12px; }
 .text-link { font-size: 14px; text-decoration: none; }
-.text-link:hover { text-decoration: underline; text-underline-offset: 5px; }
+.text-link:hover { text-decoration: none; }
 #home-view .category-heading { align-items: center; gap: 16px; }
 .category-heading p { font-size: 14px; }
 .category-grid { gap: 22px 12px; }
@@ -2139,3 +2135,9 @@ h1, h2, h3 { font-weight:700; text-wrap:pretty; }
 #home-view .category,
 #home-view .category:hover { background:transparent; color:var(--ink); box-shadow:none; }
 #home-view .category:hover .cat-icon { background:#f0faf6; }
+
+/* Hover feedback uses text color, without decorative underlines. */
+#home-view a:hover,
+#sub-view a:hover,
+.site-header a:hover,
+.site-footer a:hover { text-decoration:none; }
