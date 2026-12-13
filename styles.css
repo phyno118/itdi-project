@@ -1961,6 +1961,10 @@ h1, h2, h3 { font-weight:700; text-wrap:pretty; }
   #home-view .onboarding-steps > li { padding:24px; }
   #home-view .onboarding-steps .step-art { height:145px; }
 }
+/* The category screen no longer includes the three entry cards. */
+@media (min-width:1200px) and (min-height:700px) {
+  #home-view .home-panel.home-discovery { gap:0; padding-block:clamp(24px,3.5svh,44px); }
+}
 @media print {
   html.home-paging { scroll-snap-type:none; }
   #home-view .home-panel[data-scroll-panel] { min-height:0; }

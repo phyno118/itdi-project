@@ -140,19 +140,7 @@ function homeIllustration(name) {
   if (name === "connect") return '<span class="itdi-brand-symbol"><img src="assets/itdi-wordmark.png" alt="" width="1862" height="602"></span>';
   return '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="170" viewBox="0 0 240 170" aria-hidden="true" focusable="false"><g stroke="#29463d" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none">'+homeArtwork[name]+'</g></svg>';
 }
-// Rounded dimensional illustrations, drawn as vectors to stay crisp at every size.
-function entryIllustration(name) {
-  const id = 'entry-' + name;
-  const defs = '<defs><linearGradient id="'+id+'-white" x2=".3" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dce8ef"/></linearGradient><linearGradient id="'+id+'-purple" x2=".5" y2="1"><stop stop-color="#b7b1ec"/><stop offset="1" stop-color="#727fb5"/></linearGradient><linearGradient id="'+id+'-mint" x2=".6" y2="1"><stop stop-color="#a8e9d8"/><stop offset="1" stop-color="#48bda3"/></linearGradient><filter id="'+id+'-shadow" x="-40%" y="-40%" width="180%" height="200%"><feDropShadow dx="1" dy="4" stdDeviation="2" flood-color="#314c64" flood-opacity=".18"/></filter></defs>';
-  const white='url(#'+id+'-white)', purple='url(#'+id+'-purple)', mint='url(#'+id+'-mint)';
-  let drawing;
-  if (name==='gallery') drawing='<rect x="27" y="18" width="88" height="61" rx="8" fill="'+white+'"/><rect x="33" y="25" width="76" height="45" rx="4" fill="#d5e9ef"/><rect x="37" y="30" width="30" height="32" rx="4" fill="#eef9fb"/><rect x="73" y="30" width="30" height="32" rx="4" fill="#eef9fb"/><circle cx="58" cy="37" r="4" fill="white"/><circle cx="94" cy="37" r="4" fill="white"/><path d="m37 54 10-9 8 7 6-4 6 6v8H37zm36 0 10-9 8 7 6-4 6 6v8H73" fill="'+mint+'"/><path d="m37 58 14-8 16 9v3H37zm36 0 14-8 16 9v3H73" fill="#7f91bb"/><path d="M29 77h85l10 7q2 5-6 6H23q-8-1-6-6Z" fill="'+white+'"/><path d="M59 82h25" stroke="#d0e3eb" stroke-width="3" stroke-linecap="round"/><circle cx="108" cy="69" r="15" fill="'+purple+'" stroke="#fff" stroke-width="3"/><circle cx="106" cy="67" r="6" fill="none" stroke="white" stroke-width="3"/><path d="m111 72 7 7" stroke="white" stroke-width="4" stroke-linecap="round"/>';
-  else if (name==='brief') drawing='<rect x="40" y="22" width="63" height="71" rx="10" fill="'+white+'"/><path d="M60 22q0-12 11-12t11 12" fill="'+purple+'"/><rect x="51" y="19" width="42" height="17" rx="6" fill="'+purple+'"/><circle cx="71" cy="20" r="3" fill="#c9c8ed"/><rect x="51" y="44" width="39" height="7" rx="3.5" fill="#bcb5ea"/><rect x="51" y="57" width="31" height="7" rx="3.5" fill="#bcb5ea"/><path d="m81 81 24-29 10 8-25 29-13 4Z" fill="'+purple+'"/><path d="m105 52 4-5q3-3 6 0l5 4q3 3 0 6l-5 5Z" fill="'+mint+'"/><path d="m81 81 9 8-13 4Z" fill="white"/><path d="m78 90 4 2-5 1Z" fill="#50618b"/>';
-  else drawing='<rect x="37" y="16" width="64" height="29" rx="7" fill="#4c6397"/><rect x="32" y="12" width="64" height="29" rx="7" fill="'+purple+'"/><path d="m54 40 8 9 3-9" fill="#7586bc"/><path d="M43 23h39M43 30h25" stroke="#edf2ff" stroke-width="3" stroke-linecap="round"/><circle cx="48" cy="63" r="11" fill="'+white+'"/><path d="M29 91q0-18 19-18t19 18q0 5-6 5H35q-6 0-6-5" fill="'+white+'"/><circle cx="96" cy="63" r="11" fill="'+white+'"/><path d="M77 91q0-18 19-18t19 18q0 5-6 5H83q-6 0-6-5" fill="'+white+'"/>';
-  return '<svg viewBox="0 0 144 108" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+defs+'<g filter="url(#'+id+'-shadow)">'+drawing+'</g></svg>';
-}
-
-document.querySelectorAll("[data-home-art]").forEach(element=>{element.innerHTML=element.closest('.home-entry') ? entryIllustration(element.dataset.homeArt) : homeIllustration(element.dataset.homeArt);});
+document.querySelectorAll("[data-home-art]").forEach(element=>{element.innerHTML=homeIllustration(element.dataset.homeArt);});
 
 let spotlightIndex = 0;
 let spotlightBusy = false;
