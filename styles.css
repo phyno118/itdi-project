@@ -1612,6 +1612,8 @@ h1, h2, h3 { font-weight:700; text-wrap:pretty; }
 #home-view .situation-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; margin-top:38px; border:0; }
 #home-view .situation-row { display:flex; flex-direction:column; border:1px solid #dceee6; border-radius:22px; padding:18px 24px 26px; background:#fff; gap:18px; }
 #home-view .situation-art, #home-view .situation-row:nth-child(2) .situation-art, #home-view .situation-row:nth-child(3) .situation-art { height:164px; background:#f0faf6; border-radius:15px; }
+#home-view .situation-art { grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr); }
+#home-view .situation-art > img { display:block; width:min(240px,100%); height:100%; min-width:0; min-height:0; max-height:100%; object-fit:contain; }
 #home-view .situation-row .situation-number { top:30px; left:36px; width:28px; height:28px; }
 #home-view .situation-row h3 { font-size:19px; }
 #home-view .situation-row p { min-height:3.5em; font-size:14px; }
@@ -1811,7 +1813,7 @@ h1, h2, h3 { font-weight:700; text-wrap:pretty; }
   #home-view .home-situation .situation-section { padding-block:0; }
   #home-view .home-situation .situation-section { border-top:0; }
   #home-view .home-situation .situation-list { margin-top:24px; gap:20px; }
-  #home-view .home-situation .situation-art { height:clamp(110px,16svh,164px); }
+  #home-view .home-situation .situation-row .situation-art { height:clamp(110px,16svh,164px); }
   #home-view .home-situation .situation-row { gap:12px; padding:16px 20px 20px; }
   #home-view .home-situation .situation-number { top:28px; left:32px; }
   #home-view .home-situation .situation-row p { min-height:3em; font-size:13px; }
@@ -1847,7 +1849,7 @@ h1, h2, h3 { font-weight:700; text-wrap:pretty; }
   #home-view .home-situation .situation-intro > p:last-child { margin-top:10px; font-size:13px; }
   #home-view .home-situation .situation-list { margin-top:16px; }
   #home-view .home-situation .situation-row { padding:14px 18px 18px; }
-  #home-view .home-situation .situation-art { height:100px; }
+  #home-view .home-situation .situation-row .situation-art { height:100px; }
   #home-view .home-situation .project-section { padding-top:20px; }
   #home-view .home-situation .project-banner { padding:18px 28px; }
   #home-view .home-situation .project-banner h2 { font-size:21px; }
