@@ -1,48 +1,17 @@
 /* ===== category-icons.js ===== */
 "use strict";
 
-// Original rounded line icons for ITDI. Shared 48-unit canvas and 2.6-unit stroke.
-const categoryIcons = [
-  // Branding: a transform frame and a mint registration cross.
-  '<path d="M12 12h24v24H12Z" stroke-dasharray="3 3"/><path d="M24 18v12m-6-6h12" stroke="#27B597" stroke-width="2.5"/><path d="M8 8h8v8H8zm24 0h8v8h-8zM8 32h8v8H8zm24 0h8v8h-8z" fill="#fff"/>',
-  // Editorial: open book.
-  '<path d="M13 15V6h22v9" stroke="#27B597"/><rect x="6" y="16" width="36" height="19" rx="5" fill="#E7F4EE"/><path d="M10 21h28" stroke="#fff"/><path d="M14 29h20v13H14Z" fill="#fff"/><path d="M19 33h10m-10 4h10M34 24h.01"/>',
-  // E-commerce: shopping bag.
-  '<rect x="7" y="6" width="34" height="36" rx="3" fill="#fff"/><path d="M8 13h32"/><path d="M10 7h28v5H10Z" fill="#E7F4EE" stroke="none"/><path d="M12 9h.01m4 0h.01"/><path d="M12 18h11m-11 4h11m-11 5h11m-11 5h23m-23 5h23"/><rect x="27" y="18" width="9" height="10" rx="1"/><path d="m28 26 3-4 4 3"/>',
-  // Web and UI: rounded browser.
-  '<rect x="5" y="6" width="34" height="31" rx="3" fill="#fff"/><path d="M6 13h32M10 9h.01m4 0h.01m4 0h.01"/><path d="M6 7h32v5H6Z" fill="#E7F4EE" stroke="none"/><rect x="10" y="17" width="11" height="11" rx="1"/><path d="m10 26 5-5 6 5m5-8h9m-9 5h7m-23 9h17"/><path d="m33 32 10 5-5 2-1 5-5-10Z" fill="#E7F4EE"/>',
-  // Advertising: megaphone.
-  '<rect x="10" y="5" width="24" height="38" rx="4" fill="#fff"/><path d="M19 9h7m-7 30h7"/><path d="M27 14h11q5 0 5 5v6q0 5-5 5h-5l-5 4v-4h-1q-5 0-5-5v-6q0-5 5-5Z" fill="#E7F4EE" stroke="none"/><path d="M28 19q3-3 5 0 2-3 5 0 2 4-5 8-7-4-5-8Z"/>',
-  // Packaging: three faces of a box.
-  '<path d="M22 8q2-1 4 0l12 6q2 1 2 3v15q0 2-2 3l-12 7q-2 1-4 0l-12-7q-2-1-2-3V17q0-2 2-3Z"/><path d="m9 16 15 8 15-8M24 24v18m-8-31 16 9v9"/>',
-  // Illustration: soft character face.
-  '<path d="M12 17Q7 4 13 5q6 0 7 10m8 0q1-10 7-10 6-1 1 12" fill="#E7F4EE"/><rect x="8" y="14" width="32" height="27" rx="13" fill="#fff"/><path d="M18 25h.01m12 0h.01" stroke-width="4"/><path d="M18 32q6 7 12 0"/>',
-  // 3D: a sphere with curved meridians.
-  '<path d="m24 4 10 6v12l-10 6-10-6V10Z" fill="#E7F4EE"/><path d="m14 10 10 6 10-6M24 16v12"/><path d="m12 22 10 6v12l-10 6-10-6V28Z" fill="#fff"/><path d="m2 28 10 6 10-6M12 34v12"/><path d="m36 22 10 6v12l-10 6-10-6V28Z" fill="#E7F4EE"/><path d="m26 28 10 6 10-6M36 34v12"/>',
-  // Industrial: product silhouette and dial.
-  '<path d="M24 4v6m-6 9L8 41m22-22 10 22M16 30q8 6 16 0M12 23l-4 3m28-3 4 3"/><circle cx="24" cy="15" r="5" fill="#E7F4EE"/><path d="M8 44h32" stroke="#27B597" stroke-dasharray="3 3"/>',
-  // Interiors: house.
-  '<path d="m10 21 14-13 14 13v18H10Z" fill="#E7F4EE"/><path d="m7 22 17-16 17 16M20 39V28h8v11"/><path d="M4 12v28m-2-25 2-3 2 3M2 37l2 3 2-3m5 6h27m-24-2-3 2 3 2m21-4 3 2-3 2"/>',
-  // Signage: rounded sign and stand.
-  '<path d="M5 9h36M11 9v7m26-7v7"/><rect x="10" y="16" width="28" height="26" rx="3" fill="#E7F4EE"/><path d="M4 5h40v5H4Z" fill="#fff"/><path d="M18 24h12v5q0 7-6 7t-6-7Z" fill="#fff"/><path d="M30 25q8-1 5 5-1 3-5 2M16 38h17"/>',
-  // Fashion: shirt.
-  '<path d="M16 7h16l9 8v27H7V15Z" fill="#fff"/><path d="m16 7 8 9 8-9M16 7l-3 9 7 4 4-4 4 4 7-4-3-9" fill="#E7F4EE"/><path d="M24 16v26m-13-24v24m26-24v24M28 24h6v6h-6Z"/>',
-  // Motion: clapperboard.
-  '<rect x="5" y="9" width="38" height="30" rx="2" fill="#fff"/><path d="M6 10h36v5H6Z" fill="#E7F4EE" stroke="none"/><path d="M5 15h38M12 33h6m4 0h14"/><path d="m20 20 10 5-10 5Z" fill="#E7F4EE"/>',
-  // Presentations: chart on a slide.
-  '<rect x="7" y="8" width="34" height="25" rx="5"/><path d="M24 34v7m-8 0 8-7 8 7"/><path d="M15 26v-6m9 6V15m9 11V12"/>',
-  // Specialist: brush.
-  '<path d="M8 13q16-14 32 0M8 13v17m32-17v17M8 9h32" stroke-dasharray="2 3"/><path d="m24 16 8 13-8 14-8-14Z" fill="#fff"/><circle cx="24" cy="29" r="2" fill="#E7F4EE"/><path d="M24 31v12"/><path d="M5 8h6v6H5zm32 0h6v6h-6zM5 27h6v6H5zm32 0h6v6h-6zM21 6h6v6h-6Z" fill="#E7F4EE"/>',
-  // All categories.
-  '<rect x="8" y="8" width="12" height="12" rx="4"/><rect x="28" y="8" width="12" height="12" rx="4" fill="#E7F4EE"/><rect x="8" y="28" width="12" height="12" rx="4" fill="#E7F4EE"/><rect x="28" y="28" width="12" height="12" rx="4"/>'
-];
+// The web category keeps its existing vector until its original default artwork is supplied.
+const categoryWebIcon = "<rect x=\"5\" y=\"6\" width=\"34\" height=\"31\" rx=\"3\" fill=\"#fff\"/><path d=\"M6 13h32M10 9h.01m4 0h.01m4 0h.01\"/><path d=\"M6 7h32v5H6Z\" fill=\"#E7F4EE\" stroke=\"none\"/><rect x=\"10\" y=\"17\" width=\"11\" height=\"11\" rx=\"1\"/><path d=\"m10 26 5-5 6 5m5-8h9m-9 5h7m-23 9h17\"/><path d=\"m33 32 10 5-5 2-1 5-5-10Z\" fill=\"#E7F4EE\"/>";
 
-// Original artwork supplied for the hover state, indexed by the stable category ID.
-const categoryHoverFiles = ['branding','print','detail','web','social','package','character','3d','industrial','interior','signage','fashion','motion','presentation','specialist','all'];
+// Shared filenames for supplied default/hover artwork, indexed by stable category ID.
+const categoryAssetNames = ['branding','print','detail','web','social','package','character','3d','industrial','interior','signage','fashion','motion','presentation','specialist','all'];
 function categoryIllustration(index) {
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
-    '<g fill="none" stroke="#233b38" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + categoryIcons[index].replaceAll('#E7F4EE', '#27B597') + '</g></svg>' +
-    '<img class="category-hover-image" src="assets/category-hover/' + categoryHoverFiles[index] + '.png" alt="" aria-hidden="true" width="80" height="80" decoding="async">';
+  const name=categoryAssetNames[index];
+  const base=index===3
+    ? '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g fill="none" stroke="#233b38" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+categoryWebIcon.replaceAll('#E7F4EE','#27B597')+'</g></svg>'
+    : '<img class="category-base-image" src="assets/category-default/'+name+'.png" alt="" aria-hidden="true" width="500" height="500" decoding="async">';
+  return base+'<img class="category-hover-image" src="assets/category-hover/'+name+'.png" alt="" aria-hidden="true" width="80" height="80" decoding="async">';
 }
 
 /* ===== account-ui.js ===== */
