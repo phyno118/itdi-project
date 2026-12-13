@@ -2127,3 +2127,8 @@ h1, h2, h3 { font-weight:700; text-wrap:pretty; }
 }
 #home-view .home-project-card:nth-child(2n) .project-card-visual,
 #home-view .project-card-visual:hover { border-color:var(--card-outline-color); }
+
+/* Category hover swaps only the supplied artwork; the surrounding tile stays still. */
+#home-view .category,
+#home-view .category:hover { background:transparent; color:var(--ink); box-shadow:none; }
+#home-view .category:hover .cat-icon { background:#f0faf6; }

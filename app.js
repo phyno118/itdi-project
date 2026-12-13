@@ -1,16 +1,11 @@
 /* ===== category-icons.js ===== */
 "use strict";
 
-// The web category keeps its existing vector until its original default artwork is supplied.
-const categoryWebIcon = "<rect x=\"5\" y=\"6\" width=\"34\" height=\"31\" rx=\"3\" fill=\"#fff\"/><path d=\"M6 13h32M10 9h.01m4 0h.01m4 0h.01\"/><path d=\"M6 7h32v5H6Z\" fill=\"#E7F4EE\" stroke=\"none\"/><rect x=\"10\" y=\"17\" width=\"11\" height=\"11\" rx=\"1\"/><path d=\"m10 26 5-5 6 5m5-8h9m-9 5h7m-23 9h17\"/><path d=\"m33 32 10 5-5 2-1 5-5-10Z\" fill=\"#E7F4EE\"/>";
-
 // Shared filenames for supplied default/hover artwork, indexed by stable category ID.
 const categoryAssetNames = ['branding','print','detail','web','social','package','character','3d','industrial','interior','signage','fashion','motion','presentation','specialist','all'];
 function categoryIllustration(index) {
   const name=categoryAssetNames[index];
-  const base=index===3
-    ? '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g fill="none" stroke="#233b38" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+categoryWebIcon.replaceAll('#E7F4EE','#27B597')+'</g></svg>'
-    : '<img class="category-base-image" src="assets/category-default/'+name+'.png" alt="" aria-hidden="true" width="500" height="500" decoding="async">';
+  const base='<img class="category-base-image" src="assets/category-default/'+name+'.png" alt="" aria-hidden="true" width="500" height="500" decoding="async">';
   return base+'<img class="category-hover-image" src="assets/category-hover/'+name+'.png" alt="" aria-hidden="true" width="80" height="80" decoding="async">';
 }
 
