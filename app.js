@@ -160,7 +160,7 @@ function renderDesignerSpotlight(index,focusTab=false,direction=0) {
   spotlightResizeObserver?.disconnect();
   spotlightIndex=index;
   const picks=[-3,-2,-1,0,1,2,3].map(offset=>({offset,i:((index+offset)%creatives.length+creatives.length)%creatives.length}));
-  const chevron='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>';
+  const chevron='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m16 3-9 9 9 9"/></svg>';
   target.innerHTML='<div class="designer-carousel" role="region" aria-roledescription="캐러셀" aria-label="주목할 디자이너"><div class="designer-picks designer-carousel-viewport" aria-label="디자이너 선택">'+picks.map(({offset,i})=>{const item=creatives[i];return '<button type="button" data-designer-pick="'+i+'" data-pick-offset="'+offset+'" aria-label="'+item.name+' 선택" aria-pressed="'+(offset===0)+'"><span class="designer-pick-avatar pick-'+item.art+'" aria-hidden="true"></span><span>'+item.name+'</span></button>';}).join("")+'</div><button type="button" class="designer-carousel-arrow previous" aria-label="이전 디자이너">'+chevron+'</button><button type="button" class="designer-carousel-arrow next" aria-label="다음 디자이너">'+chevron+'</button></div><article class="designer-spotlight" aria-live="polite"><div class="spotlight-copy"><span class="spotlight-label">'+categoryName(person.category)+' · '+person.role+'</span><h3>'+person.name+'</h3><dl><div><dt>대표 작업</dt><dd>'+person.title+'</dd></div><div><dt>작업 범위</dt><dd>'+person.scope+'</dd></div></dl><p>'+escapeHtml(person.intro).replace('로고부터','<br>로고부터')+'</p><div class="actions">'+spotlightAction("#designer/"+person.id,"프로필 보기")+spotlightAction("#work/"+person.id,"작업사례 보기","outline")+'</div></div></article>';
   const carousel=target.querySelector('.designer-carousel');
   const viewport=target.querySelector('.designer-carousel-viewport');
@@ -177,7 +177,7 @@ function renderDesignerSpotlight(index,focusTab=false,direction=0) {
     const sideY=Number.parseFloat(getComputedStyle(carousel).getPropertyValue('--spotlight-side-y')) || 0;
     buttons.forEach(button=>{
       const offset=Number(button.dataset.pickOffset),shown=Math.abs(offset)<=limit;
-      const distance=visible===5 && Math.abs(offset)===1 ? Math.sign(offset)*outerDistance*(340/610) : offset*stepWidth;
+      const distance=visible===5 && Math.abs(offset)===1 ? Math.sign(offset)*outerDistance*(Number(getComputedStyle(carousel).getPropertyValue('--spotlight-inner-ratio')) || 340/610) : offset*stepWidth;
       button.style.transform='translate3d('+distance+'px,'+(offset===0?0:sideY)+'px,0)';
       button.style.opacity=shown?'1':'0';
       button.style.pointerEvents=shown?'auto':'none';
