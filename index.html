@@ -13,7 +13,7 @@ if (new URLSearchParams(location.search).get("theme") === "blue") {
   document.documentElement.dataset.theme = "blue";
 }
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261213-speech-shapes">
+  <link rel="stylesheet" href="styles.css?v=20261213-guide-center">
   <script defer src="app.js?v=20261213-remove-entry"></script>
 </head>
 <body>
@@ -177,6 +177,7 @@ if (new URLSearchParams(location.search).get("theme") === "blue") {
 
       <div class="home-screen home-screen-group home-screen-end">
       <section class="wrap section onboarding-section home-panel" data-scroll-panel="guide" aria-labelledby="steps-title">
+        <div class="screen-content screen-content-guide">
         <div class="onboarding-heading">
           <p class="guide-kicker">STEP</p>
           <h2 id="steps-title">디자인 의뢰는 이렇게 시작해요</h2>
@@ -188,6 +189,7 @@ if (new URLSearchParams(location.search).get("theme") === "blue") {
           <li><span class="step-label">STEP 03</span><div class="step-card"><h3>함께 진행할 사람 정하기</h3><p>조건과 작업사례를 살펴보고<br>프로젝트에 맞는 제안을 선택해요.</p><span class="step-art" aria-hidden="true"><img src="assets/step-03.png" alt="" width="2000" height="1400"></span></div></li>
           <li><span class="step-label">STEP 04</span><div class="step-card"><h3>디자인 완성하기</h3><p>정한 작업 범위에 따라<br>소통하며 원하는 디자인을 완성해요.</p><span class="step-art" aria-hidden="true"><img src="assets/step-04.png" alt="" width="2000" height="1400"></span></div></li>
         </ol>
+        </div>
       </section>
 
       <section class="faq section home-panel home-faq-screen" data-scroll-panel="faq" aria-labelledby="faq-title">
