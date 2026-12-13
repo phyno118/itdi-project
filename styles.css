@@ -2141,3 +2141,27 @@ h1, h2, h3 { font-weight:700; text-wrap:pretty; }
 #sub-view a:hover,
 .site-header a:hover,
 .site-footer a:hover { text-decoration:none; }
+
+/* Home work cards: full-width cover followed by a project summary. */
+#home-view .home-portfolio .home-design-card { padding:0; border-radius:16px; overflow:hidden; box-shadow:none; display:flex; flex-direction:column; }
+#home-view .home-portfolio .home-design-card .portfolio-cover,
+#home-view .home-portfolio .home-design-card .portfolio-image-link { border-radius:0; }
+#home-view .home-portfolio .home-design-card .work-art { width:100%; height:auto; aspect-ratio:4 / 3; max-height:none; border-radius:0; }
+#home-view .home-portfolio .home-design-card .card-body { display:flex; flex:1; flex-direction:column; align-items:start; gap:12px; padding:20px; }
+#home-view .home-portfolio .home-design-card h3 { font-size:20px; line-height:1.5; }
+#home-view .home-portfolio .home-design-card .home-design-intro { font-size:16px; line-height:1.75; min-height:3.5em; color:var(--muted); }
+#home-view .home-portfolio .home-design-card .home-design-price { margin:0; font-size:16px; line-height:1.6; color:var(--muted); }
+#home-view .home-portfolio .home-design-card .text-link { margin-top:auto; padding-top:14px; font-size:14px; }
+.home-design-category { position:absolute; left:14px; bottom:12px; padding:5px 10px; border-radius:5px; background:#fff; color:var(--ink); font-size:12px; pointer-events:none; }
+#home-view .home-design-card .save-work { top:12px; right:12px; background:transparent; color:#21b69c; border-radius:8px; }
+#home-view .home-design-card .save-work svg { filter:none; }
+#home-view .home-design-card .save-work[aria-pressed="true"] svg { fill:#21b69c; }
+#home-view .home-design-card .save-work:hover { background:#ffffff50; }
+#home-view .home-design-card .save-work:focus-visible { outline:2px solid #21b69c; outline-offset:2px; }
+@media (min-width:1200px) and (min-height:700px) and (max-height:900px) {
+  #home-view .home-portfolio .home-design-card .work-art { height:clamp(160px,24svh,210px); aspect-ratio:auto; }
+  #home-view .home-portfolio .home-design-card .card-body { padding:16px; gap:9px; }
+  #home-view .home-portfolio .home-design-card h3 { font-size:18px; }
+  #home-view .home-portfolio .home-design-card .home-design-intro { font-size:14px; }
+  #home-view .home-portfolio .home-design-card .text-link { padding-top:9px; }
+}

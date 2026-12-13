@@ -423,6 +423,14 @@ function art(person) {
   return '<div class="work-art ' + person.art + '">' + image + '</div>';
 }
 
+function homeDesignCard(person) {
+  const amount = person.price.match(/(\d+)만/);
+  const price = amount ? '₩' + (Number(amount[1]) * 10000).toLocaleString('ko-KR') + '~' : person.price;
+  return '<article class="card portfolio-work home-design-card"><div class="portfolio-cover"><a class="portfolio-image-link" href="#work/' + person.id + '" aria-label="' + person.title + ' 작업사례 보기">' + art(person) + '</a><span class="home-design-category">' + categoryName(person.category) + '</span>' +
+    '<button class="save-work" type="button" data-save-work="' + person.id + '" aria-pressed="' + savedWorks.has(person.id) + '" aria-label="' + person.title + (savedWorks.has(person.id) ? ' 저장 취소' : ' 저장') + '"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg></button></div>' +
+    '<div class="card-body"><h3><a href="#work/' + person.id + '">' + person.title + '</a></h3><p class="home-design-intro">' + person.intro + '</p><p class="home-design-price">' + price + '</p><a class="text-link" href="#designer/' + person.id + '">프로필 보기 <svg class="link-arrow" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a></div></article>';
+}
+
 function creativeCard(person, type) {
   if (type === "portfolio") {
     return '<article class="card portfolio-work"><div class="portfolio-cover"><a class="portfolio-image-link" href="#work/' + person.id +
@@ -867,7 +875,7 @@ renderDesignerSpotlight(0);
 function renderHomePortfolio(field = "") {
   const matches = creatives.filter(person => field === "" || [person.category, ...person.extra].includes(Number(field)));
   document.querySelector("#home-portfolio-grid").innerHTML = matches.length
-    ? '<div class="card-grid">' + matches.map(person => creativeCard(person,"portfolio")).join("") + '</div>'
+    ? '<div class="card-grid">' + matches.map(person => homeDesignCard(person)).join("") + '</div>'
     : '<div class="empty"><h3>이 분야의 작업은 준비 중이에요</h3><p>다른 분야의 작업을 둘러보세요.</p>' + action("#portfolio/" + field,"포트폴리오에서 보기","outline") + '</div>';
   document.querySelectorAll("[data-home-field]").forEach(button => button.setAttribute("aria-pressed",String(button.dataset.homeField === field)));
 }
