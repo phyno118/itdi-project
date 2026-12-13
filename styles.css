@@ -1602,7 +1602,7 @@ h1, h2, h3 { font-weight:700; text-wrap:pretty; }
 #home-view .home-project-card h3 { font-size:20px; min-height:3em; }
 #home-view .home-project-card > p { font-size:15px; }
 #home-view .home-project-bottom { border-color:#e2eee8; }
-#home-view .home-project-card .home-project-bottom strong { font-size:19px; }
+#home-view .home-project-card .home-project-bottom strong { color:var(--brand-primary); font-size:19px; }
 #home-view .home-screen-group .situation-section { display:block; padding-block:80px 35px; }
 #home-view .situation-intro h2 br { display:none; }
 #home-view .situation-intro > p:last-child { max-width:none; margin-top:16px; }
@@ -2150,7 +2150,7 @@ h1, h2, h3 { font-weight:700; text-wrap:pretty; }
 #home-view .home-portfolio .home-design-card .card-body { display:flex; flex:1; flex-direction:column; align-items:start; gap:12px; padding:20px; }
 #home-view .home-portfolio .home-design-card h3 { font-size:20px; line-height:1.5; }
 #home-view .home-portfolio .home-design-card .home-design-intro { font-size:16px; line-height:1.75; min-height:3.5em; color:var(--muted); }
-#home-view .home-portfolio .home-design-card .home-design-price { margin:0; font-size:16px; line-height:1.6; color:var(--muted); }
+#home-view .home-portfolio .home-design-card .home-design-price { margin:0; font-size:16px; line-height:1.6; color:var(--brand-primary); }
 #home-view .home-portfolio .home-design-card .text-link { margin-top:auto; padding-top:14px; font-size:14px; }
 .home-design-category { position:absolute; left:14px; bottom:12px; padding:5px 10px; border-radius:5px; background:#fff; color:var(--ink); font-size:12px; pointer-events:none; }
 #home-view .home-design-card .save-work { top:12px; right:12px; background:transparent; color:#21b69c; border-radius:8px; }
