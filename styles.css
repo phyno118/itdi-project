@@ -2152,7 +2152,7 @@ h1, h2, h3 { font-weight:700; text-wrap:pretty; }
 #home-view .home-portfolio .home-design-card .home-design-intro { font-size:16px; line-height:1.75; min-height:3.5em; color:var(--muted); }
 #home-view .home-portfolio .home-design-card .home-design-price { margin:0; font-size:16px; line-height:1.6; color:var(--brand-primary); }
 #home-view .home-portfolio .home-design-card .text-link { margin-top:auto; padding-top:14px; font-size:14px; }
-.home-design-category { position:absolute; left:14px; bottom:12px; padding:5px 10px; border-radius:5px; background:#fff; color:var(--ink); font-size:12px; pointer-events:none; }
+.home-design-category { position:absolute; left:14px; bottom:12px; padding:8px 14px; border:1px solid #edf4f1; border-radius:999px; background:#fff; color:var(--ink); font-size:12px; font-weight:650; line-height:1.6; pointer-events:none; }
 #home-view .home-design-card .save-work { top:12px; right:12px; background:transparent; color:#21b69c; border-radius:8px; }
 #home-view .home-design-card .save-work svg { filter:none; }
 #home-view .home-design-card .save-work[aria-pressed="true"] svg { fill:#21b69c; }
