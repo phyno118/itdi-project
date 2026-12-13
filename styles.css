@@ -1646,8 +1646,8 @@ h1, h2, h3 { font-weight:700; text-wrap:pretty; }
 #home-view .collaboration-panel .steps p { font-size:13px; }
 #home-view .home-screen-group .faq { padding-block:85px; background:#edfaf4; margin:0; }
 #home-view .faq-heading h2 { position:relative; font-size:27px; }
-#home-view .faq-heading h2::before { content:"Q&A"; display:grid; place-items:center; width:145px; height:55px; font-size:31px; line-height:1; font-weight:800; color:#fff; background:#27b597; border-radius:999px; margin:0 0 24px -18px; clip-path:none; padding:0; }
-#home-view .faq-heading h2::after { content:""; position:absolute; left:45.5px; top:54px; width:0; height:0; border-left:9px solid transparent; border-right:9px solid transparent; border-top:12px solid #27b597; }
+#home-view .faq-heading h2::before { content:"Q&A"; display:grid; place-items:center; width:145px; height:auto; aspect-ratio:1022 / 408; font-size:31px; line-height:1; font-weight:800; color:#fff; background:transparent url("assets/speech-short.png") 53.1609% 50% / 134.0509% 133.3333% no-repeat; border-radius:0; margin:0 0 24px; clip-path:none; padding:0; }
+#home-view .faq-heading h2::after { display:none; }
 #home-view .faq-list { border-color:#d8eee3; }
 #home-view .faq details { border-color:#d8eee3; }
 #home-view .faq summary { padding-block:22px; font-size:14px; }
@@ -1937,7 +1937,7 @@ h1, h2, h3 { font-weight:700; text-wrap:pretty; }
 #home-view .onboarding-section { position:relative; isolation:isolate; padding-block:80px; }
 #home-view .onboarding-section::before { content:""; position:absolute; inset:0 calc((100% - 100vw) / 2); z-index:-1; background:#fff; }
 #home-view .onboarding-heading { text-align:center; margin-bottom:44px; }
-#home-view .onboarding-heading .guide-kicker { margin:0 0 8px; color:#27b597; font-size:13px; line-height:1.5; font-weight:750; letter-spacing:.08em; }
+#home-view .onboarding-heading .guide-kicker { display:grid; place-items:center; width:168px; height:auto; aspect-ratio:1630 / 408; margin:0 auto 16px; padding:0; color:#fff; background:transparent url("assets/speech-long.png") center / 122.6994% 147.0588% no-repeat; font-size:16px; line-height:1; font-weight:750; letter-spacing:.08em; }
 #home-view .onboarding-heading h2 { font-size:clamp(25px,2.3vw,31px); font-weight:750; line-height:1.4; letter-spacing:-.04em; }
 #home-view .onboarding-heading > p:last-child { color:var(--muted); font-size:14px; line-height:1.8; margin-top:14px; }
 #home-view .onboarding-steps { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:stretch; gap:28px; margin:0; padding:0; }
