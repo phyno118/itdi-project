@@ -1894,9 +1894,10 @@ h1, h2, h3 { font-weight:700; text-wrap:pretty; }
   border-radius:999px;
   background:#fff;
   line-height:1.5;
+  box-shadow:0 4px 12px #215b4812,0 1px 3px #215b4808;
   transition:border-color .16s,box-shadow .16s;
 }
-#home-view .faq summary:hover { border-color:#a6ddcc; box-shadow:0 3px 12px #236b5510; }
+#home-view .faq summary:hover { border-color:#a6ddcc; box-shadow:0 6px 18px #215b481c,0 2px 5px #215b480c; }
 #home-view .faq summary:focus-visible { outline:2px solid #27b597; outline-offset:3px; }
 #home-view .faq details[open] summary { border-color:#bce4d6; }
 #home-view .faq details > p { margin:10px 0 0; padding:16px 24px; border-radius:18px; background:#ffffffb3; font-size:14px; line-height:1.8; }
