@@ -2062,12 +2062,12 @@ h1, h2, h3 { font-weight:700; text-wrap:pretty; }
   --spotlight-inner-ratio:.5458089669;
 }
 #home-view .featured .designer-carousel .designer-picks { width:calc(100% - 234px); height:calc(326 * var(--designer-unit)); margin-inline:auto; overflow:hidden; }
-#home-view .featured .designer-carousel .designer-picks button[data-pick-offset] { top:calc(10 * var(--designer-unit)); height:var(--spotlight-size); }
+#home-view .featured .designer-carousel .designer-picks button[data-pick-offset] { top:calc(10 * var(--designer-unit)); height:var(--spotlight-size); border-radius:50%; }
 #home-view .featured .designer-carousel .designer-picks button[data-pick-offset] .designer-pick-avatar {
-  background:#d4efe3; opacity:1; border-radius:38%; box-shadow:0 0 0 13.125px #fff;
+  position:relative; background:#d4efe3; opacity:1; border-radius:50%; box-shadow:0 0 0 13.125px #fff;
 }
 #home-view .featured .designer-carousel .designer-picks button[aria-pressed="true"] .designer-pick-avatar {
-  background:#bde5d4; border-radius:34%; box-shadow:0 0 0 7px #fff,0 0 0 9px #bce7d7;
+  background:#bde5d4; border-radius:50%; box-shadow:0 0 0 7px #fff,0 0 0 9px #bce7d7;
 }
 #home-view .featured .designer-carousel .designer-picks button > span:last-child {
   top:calc(249 * var(--designer-unit)); font-size:15px; line-height:1.5; color:#6b7774; font-weight:600;
@@ -2165,3 +2165,8 @@ h1, h2, h3 { font-weight:700; text-wrap:pretty; }
   #home-view .home-portfolio .home-design-card .home-design-intro { font-size:14px; }
   #home-view .home-portfolio .home-design-card .text-link { padding-top:9px; }
 }
+
+/* Label the selected designer’s representative work inside the circular cover. */
+#home-view .featured .representative-work { display:none; position:absolute; left:50%; bottom:20px; transform:translateX(-50%); padding:5px 13px; border-radius:999px; background:#fffffff0; color:#176b59; font-size:12px; font-weight:700; line-height:1.5; white-space:nowrap; pointer-events:none; box-shadow:0 2px 8px #173b3214; }
+#home-view .featured [aria-pressed="true"] .representative-work { display:block; }
+@media (max-width:790px) { #home-view .featured .representative-work { bottom:12px; padding:3px 10px; font-size:10px; } }
