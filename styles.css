@@ -2118,3 +2118,12 @@ h1, h2, h3 { font-weight:700; text-wrap:pretty; }
   #home-view .featured .spotlight-copy > p:not(.spotlight-demo) { font-size:14px; line-height:24px; min-height:48px; }
   #home-view .featured .spotlight-copy .button { width:140px; }
 }
+
+/* Shared card outline, sampled from the STEP cards. */
+:root { --card-outline-color:#ccdfd5; --card-outline-width:2px; }
+#home-view :is(.hero .match-form,.home-portfolio .card,.home-situation .situation-row,.home-situation .project-banner,.home-project-card .project-card-visual,.home-discovery .home-ad-banner,.onboarding-steps .step-card,.faq-list summary),
+#sub-view :is(.card,.panel,.empty,.account-stats a,.account-shortcuts a,.account-sidebar,.messenger) {
+  border:var(--card-outline-width) solid var(--card-outline-color);
+}
+#home-view .home-project-card:nth-child(2n) .project-card-visual,
+#home-view .project-card-visual:hover { border-color:var(--card-outline-color); }
