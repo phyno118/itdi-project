@@ -303,8 +303,8 @@ const creatives = [
 ];
 
 const exampleProjects = [
-  {id:"cafe", title:"동네 카페 로고와 메뉴판 제작", category:0, min:500000, max:900000, date:"", description:"오픈을 준비하는 작은 동네 카페예요. 따뜻하고 편안한 분위기의 로고와 인쇄용 메뉴판이 필요해요."},
-  {id:"market", title:"주말 마켓 포스터와 SNS 이미지", category:1, min:300000, max:500000, date:"", description:"주말 마켓을 알리는 포스터와 SNS 이미지가 필요해요. 행사 정보가 빠르게 읽히는 구성을 원해요."}
+  {id:"cafe", client:"라온커피", previewTitle:"새로운 카페의 첫인상", deliverables:["로고 디자인", "메뉴판 제작"], title:"동네 카페 로고와 메뉴판 제작", category:0, min:500000, max:900000, date:"", description:"오픈을 준비하는 작은 동네 카페예요. 따뜻하고 편안한 분위기의 로고와 인쇄용 메뉴판이 필요해요."},
+  {id:"market", client:"주말상점 운영팀", previewTitle:"주말을 채울 마켓 이야기", deliverables:["행사 포스터", "SNS 이미지"], title:"주말 마켓 포스터와 SNS 이미지", category:1, min:300000, max:500000, date:"", description:"주말 마켓을 알리는 포스터와 SNS 이미지가 필요해요. 행사 정보가 빠르게 읽히는 구성을 원해요."}
 ];
 
 const posters = {
@@ -870,11 +870,20 @@ function renderHomePortfolio(field = "") {
     : '<div class="empty"><h3>이 분야의 작업은 준비 중이에요</h3><p>다른 분야의 작업을 둘러보세요.</p>' + action("#portfolio/" + field,"포트폴리오에서 보기","outline") + '</div>';
   document.querySelectorAll("[data-home-field]").forEach(button => button.setAttribute("aria-pressed",String(button.dataset.homeField === field)));
 }
+// Client brief previews show requested work, rather than finished design work.
+function projectBriefPreview(project) {
+  const isDraft = project.id.startsWith("draft-");
+  const deliverables = project.deliverables || [categoryName(project.category)];
+  return '<span class="project-brief-top"><span>PROJECT BRIEF</span><span class="project-brief-status">디자이너 모집</span></span>' +
+    '<strong class="project-brief-title">' + escapeHtml(project.previewTitle || project.title) + '</strong>' +
+    '<span class="project-brief-deliverables">' + deliverables.map(item => '<span>' + escapeHtml(item) + '</span>').join("") + '</span>' +
+    '<span class="project-brief-client">' + escapeHtml(isDraft ? "내 프로젝트" : project.client || "프로젝트 의뢰인") + '<span>의뢰 내용 보기 ↗</span></span>';
+}
 function renderHomeProjects() {
   const projects = [...draftProjects.filter(project => project.selected === undefined), ...exampleProjects].slice(0,3);
   document.querySelector("#home-project-grid").innerHTML = projects.map(project =>
-    '<article class="home-project-card"><a class="project-card-visual" href="#project/' + escapeHtml(project.id) + '" aria-label="' + escapeHtml(project.title) + ' 상세 보기">' + homeIllustration(project.category === 0 ? "shop" : project.category === 5 ? "product" : "business") + '</a><div class="home-project-meta"><span class="tag">' + categoryName(project.category) +
-    '</span><span>' + (project.id.startsWith("draft-") ? "내 의뢰 · 모집 중" : "의뢰") + '</span></div><h3><a href="#project/' + escapeHtml(project.id) + '">' +
+    '<article class="home-project-card"><a class="project-card-visual" href="#project/' + escapeHtml(project.id) + '" aria-label="' + escapeHtml(project.title) + ' 상세 보기">' + projectBriefPreview(project) + '</a><div class="home-project-meta"><span class="tag">' + categoryName(project.category) +
+    '</span><span>' + (project.id.startsWith("draft-") ? "내 의뢰 · 모집 중" : "샘플 프로젝트 · 모집 중") + '</span></div><h3><a href="#project/' + escapeHtml(project.id) + '">' +
     escapeHtml(project.title) + '</a></h3><p>' + escapeHtml(project.description) + '</p><div class="home-project-bottom"><strong>' + projectBudget(project) +
     '</strong><span>' + (project.date ? '희망 납품일 ' + escapeHtml(project.date) : '일정 협의') + '</span></div><a class="text-link" href="#project/' + escapeHtml(project.id) + '">의뢰 상세 보기 <svg class="link-arrow" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a></article>').join("");
 }
